@@ -514,15 +514,18 @@ function seqTag(r) { const cls = r >= 1 ? "green" : r >= 0.8 ? "orange" : "red";
 function renderS1() {
   const cs0 = sel(), cs = state.ctype ? cs0.filter(c => c.ctype === state.ctype) : cs0;
   const ft = sum(cs0, c => c.staff.adq_fulltime) || 0, hasDou = cs0.filter(c => isNum(c.staff.dou_pct));
+  const hasNeed = cs0.filter(c => c.staff.progress && isNum(c.staff.need));
   $("#s1desc").textContent = `客户生意口径：10.1-10.21；客户类型直接取源表「客户类型」列（仅归一写法，如「全平台GMV下跌」→「全平台生意下跌」），点击下方卡片可按类型筛选`;
   $("#s1Kpis").innerHTML = CTYPES.map(t => {
     const n = cs0.filter(c => c.ctype === t).length;
     return `<div class="kpi click ${state.ctype === t ? "on" : ""}" data-t="${t}"><div class="k">${ctTag(t)}</div><div class="v">${n}<small>家 · ${fmtPct(cs0.length ? n / cs0.length : null)}</small></div></div>`;
-  }).join("") + `<div class="kpi"><div class="k">adq 专职投手合计</div><div class="v">${fmt(ft, 1)}<small>人</small></div><div class="s">${cs0.filter(c => c.staff.adq_fulltime > 0).length} 家有专职投手</div></div>
-  <div class="kpi"><div class="k">平均微信豆份额</div><div class="v">${hasDou.length ? fmt(sum(hasDou, c => c.staff.dou_pct) / hasDou.length, 0) + "%" : "—"}</div><div class="s">${hasDou.length}/${cs0.length} 家可计算</div></div>`;
+  }).join("") + `<div class="kpi"><div class="k">adq 专职投手合计</div><div class="v">${fmt(ft, 1)}<small>人</small></div><div class="s">${cs0.filter(c => c.staff.adq_fulltime > 0).length}/${cs0.length} 家有专职投手</div></div>` +
+  (hasNeed.length ? `<div class="kpi"><div class="k">adq 投手缺口</div><div class="v">${fmt(sum(hasNeed, c => c.staff.gap) || 0, 1)}<small>人</small></div><div class="s">需求 ${fmt(sum(hasNeed, c => c.staff.need) || 0, 1)} 人 · ${hasNeed.filter(c => c.staff.enough === "足够").length}/${hasNeed.length} 家足够</div></div>` : "") +
+  `<div class="kpi"><div class="k">平均微信豆份额</div><div class="v">${hasDou.length ? fmt(sum(hasDou, c => c.staff.dou_pct) / hasDou.length, 0) + "%" : "—"}</div><div class="s">${hasDou.length}/${cs0.length} 家可计算</div></div>`;
   $("#s1Kpis").querySelectorAll(".kpi.click").forEach(k => k.onclick = () => { state.ctype = state.ctype === k.dataset.t ? null : k.dataset.t; renderS1(); });
-  const G = [["客户", 4], ["客户生意情况（10.1-10.21）", 8], ["客户人力盘点", 3]];
+  const G = [["客户", 4], ["客户生意情况（10.1-10.21）", 8], [`客户人力盘点${hasNeed.length ? "（adq 投手人力取自「头客追击进度」）" : ""}`, hasNeed.length ? 7 : 3]];
   const b = (c, k) => c.biz[k];
+  const enoughTag = v => !v ? "—" : `<span class="tag ${v === "足够" ? "green" : "red"}">${esc(v)}</span>`;
   const cols = [
     {t: "客户", cls: "sticky", f: c => `<b>${esc(c.name)}</b>`, v: c => c.name},
     {t: "行业", f: c => c.industry, v: c => c.industry},
@@ -537,7 +540,12 @@ function renderS1() {
     {t: "AMS日耗(万)", cls: "num", f: c => amtCell(b(c, "ams")), v: c => b(c, "ams").val},
     {t: "年同比", cls: "num", f: c => yoyCell(b(c, "ams_yoy")), v: c => yoySort(b(c, "ams_yoy"))},
     {t: "adq投手情况盘点", cls: "wr", f: c => esc(c.staff.adq_desc) || "—", v: c => c.staff.adq_desc},
+    ...(hasNeed.length ? [{t: "团队形式", f: c => esc(c.staff.team) || "—", v: c => c.staff.team}] : []),
     {t: "adq专职投手数量", cls: "num", f: c => `<b>${c.staff.adq_fulltime}</b>` + (c.staff.adq_fulltime_note ? `<span class="raw">${esc(c.staff.adq_fulltime_note)}</span>` : ""), v: c => c.staff.adq_fulltime},
+    ...(hasNeed.length ? [
+      {t: "需求投手数", cls: "num", f: c => isNum(c.staff.need) ? fmt(c.staff.need, 1) : "—", v: c => c.staff.need},
+      {t: "缺口(人)", cls: "num", f: c => isNum(c.staff.gap) ? (c.staff.gap > 0 ? `<b class="down">${fmt(c.staff.gap, 1)}</b>` : fmt(c.staff.gap, 1)) : "—", v: c => c.staff.gap},
+      {t: "投手数是否足够", f: c => enoughTag(c.staff.enough), v: c => c.staff.enough}] : []),
     {t: "微信豆投放摸底", cls: "wr", f: douCell, v: c => c.staff.dou_pct ?? -1},
   ];
   renderTable($("#s1Tbl"), G, cols, cs);

@@ -468,14 +468,49 @@ def merge_dup(a, b):
     return out
 
 
+def parse_progress(rows):
+    """「头客追击进度」sheet：客户名单 + ADQ 投手人力（团队形式 / 专职投手数 / 需求数 / 缺口 / 是否足够）。
+    表头为「序号」所在行，按表头文字前缀定位列；「合计」行与客户名为空的行跳过。"""
+    h = next((i for i, r in enumerate(rows) if r and s(r[0]) == "序号"), None)
+    if h is None:
+        note(C.PROGRESS_SHEET, "", "表头", "", "未找到「序号」表头行，未读取客户名单与投手人力")
+        return []
+    hdr = [re.sub(r"\s", "", s(x)) for x in rows[h]]
+    col = {k: next((j for j, x in enumerate(hdr) if x.startswith(p)), None) for k, p in C.PROGRESS_COLS.items()}
+    for k, j in col.items():
+        if j is None:
+            note(C.PROGRESS_SHEET, "", C.PROGRESS_COLS[k], "", "表头未找到该列")
+    g = lambda r, k: r[col[k]] if col[k] is not None and col[k] < len(r) else ""
+    out = []
+    for i in range(h + 1, len(rows)):
+        r = rows[i]
+        name = s(g(r, "name"))
+        if not name or name.startswith("合计"):
+            continue
+        num = lambda k: float(g(r, k)) if is_num(g(r, k)) else None
+        p = {"row": i + 1, "name": name, "industry": s(g(r, "industry")), "group": s(g(r, "group")),
+             "team": s(g(r, "team")), "adq_desc": s(g(r, "adq_desc")),
+             "fulltime": num("fulltime"), "has": s(g(r, "has")), "need": num("need"), "gap": num("gap"), "enough": s(g(r, "enough"))}
+        for k in ("fulltime", "need", "gap"):
+            if p[k] is not None and p[k].is_integer():
+                p[k] = int(p[k])
+        if p["fulltime"] is None:
+            note(C.PROGRESS_SHEET, name, "ADQ专职投手数", g(r, "fulltime"), "未填写或非数值")
+        out.append(p)
+    return out
+
+
 def run(src: Path):
     issues.clear()
     wb = CalamineWorkbook.from_path(str(src))
     z = zipfile.ZipFile(src)
     imgs = sheet_images(z)
-    industries = []
+    industries, progress = [], None
     for ind in wb.sheet_names:
         rows = wb.get_sheet_by_name(ind).to_python()
+        if ind == C.PROGRESS_SHEET:
+            progress = parse_progress(rows)
+            continue
         h = find_header(rows)
         cmap = build_colmap(rows, h)
         miss = [v for v in COLS.values() if v not in cmap]
@@ -506,6 +541,7 @@ def run(src: Path):
         "source_mtime": dt.datetime.fromtimestamp(src.stat().st_mtime).strftime("%Y-%m-%d %H:%M"),
         "cleaned_at": dt.datetime.now().strftime("%Y-%m-%d %H:%M"),
         "industries": industries,
+        "progress": progress,
         "issues": issues[:],
     }
 
@@ -529,7 +565,8 @@ def export_excel(data, path):
                 "视频号日均GMV(万)": b["gmv_vx"]["val"], "视频号年同比": b["gmv_vx_yoy"]["label"],
                 "视频号占比": b["vx_share"]["val"], "视频号TR": b["vx_tr"]["val"],
                 "AMS日耗(万)": b["ams"]["val"], "AMS年同比": b["ams_yoy"]["label"],
-                "adq投手情况盘点": st["adq_desc"], "adq专职投手数量": st["adq_fulltime"],
+                "adq投手情况盘点": st["adq_desc"], "团队形式": st.get("team", ""), "adq专职投手数量": st["adq_fulltime"],
+                "需求投手数": st.get("need"), "投手缺口": st.get("gap"), "投手数是否足够": st.get("enough", ""),
                 "微信豆投放(清洗后)": st["dou_text"] or st["dou_msg"], "ROI备注": st["roi_note"], "微信豆投放(原文)": st["dou_raw"],
                 "双十一报名": d["signup"], "大场规划日期": d["big_dates"], "现货库存": d["stock"],
                 "日均消耗目标(万)": d["cost_target"], "日均消耗目标(原文)": d["cost_target_raw"],

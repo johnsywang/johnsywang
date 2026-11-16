@@ -106,31 +106,68 @@ def apply_scope(data):
                 c["ctype"], c["ctype_reason"] = ov[k], f"手动指定（源表：{old}）"
                 data["issues"].append({"industry": ind["name"], "customer": c["name"], "field": "客户类型", "raw": old,
                                        "msg": f"按 config.CTYPE_OVERRIDE 改为「{ov[k]}」", "level": "info"})
-    if C.KEEP_CUSTOMERS is None:
+    prog = data.get("progress") or []
+    if C.KEEP_CUSTOMERS is not None:
+        keep_list, keep_src = list(C.KEEP_CUSTOMERS), "config.KEEP_CUSTOMERS"
+    elif prog:
+        keep_list, keep_src = [p["name"] for p in prog], f"「{C.PROGRESS_SHEET}」sheet"
+    else:
         return
-    keep = {nkey(x): x for x in C.KEEP_CUSTOMERS}
-    hit = set()
+    found = {nm: find_cust(data, nm) for nm in keep_list}
+    kept_ids = {id(c) for c in found.values() if c}
+    for nm, c in found.items():
+        if c and nkey(nm) not in {nkey(x) for x in c["aliases"] + [c["name"]]}:
+            c["aliases"].append(nm)
+            data["issues"].append({"industry": c["industry"], "customer": c["name"], "field": "客户范围", "raw": nm,
+                                   "msg": f"{keep_src}中的「{nm}」按包含关系匹配到「{c['name']}」", "level": "info"})
+    for p in prog:
+        c = found.get(p["name"]) if keep_src.startswith("「") else find_cust(data, p["name"])
+        if not c or id(c) not in kept_ids:
+            continue
+        st = c["staff"]
+        if p["fulltime"] is not None and p["fulltime"] != st["adq_fulltime"]:
+            data["issues"].append({"industry": c["industry"], "customer": c["name"], "field": "adq专职投手数量", "raw": p["adq_desc"],
+                                   "msg": f"按「{C.PROGRESS_SHEET}」更新为 {p['fulltime']}（按盘点原文识别为 {st['adq_fulltime']}）", "level": "info"})
+        st.update({"adq_fulltime": p["fulltime"] if p["fulltime"] is not None else st["adq_fulltime"],
+                   "adq_fulltime_note": "", "team": p["team"], "need": p["need"], "gap": p["gap"], "enough": p["enough"],
+                   "progress": True})
+        if p["adq_desc"] and not st["adq_desc"]:
+            st["adq_desc"] = p["adq_desc"]
+        if p["industry"] and p["industry"] != c["industry"]:
+            data["issues"].append({"industry": c["industry"], "customer": c["name"], "field": "赛道", "raw": p["industry"],
+                                   "msg": f"「{C.PROGRESS_SHEET}」赛道与行业 sheet 不一致，按行业 sheet「{c['industry']}」展示", "level": "warn"})
     for ind in data["industries"]:
-        kept = []
-        for c in ind["customers"]:
-            ks = {nkey(x) for x in c["aliases"] + [c["name"]]} & keep.keys()
-            if ks:
-                kept.append(c)
-                hit |= ks
-        ind["customers"] = kept
+        data.setdefault("excluded", []).extend(nkey(x) for c in ind["customers"] if id(c) not in kept_ids for x in c["aliases"] + [c["name"]])
+        ind["customers"] = [c for c in ind["customers"] if id(c) in kept_ids]
     data["industries"] = [i for i in data["industries"] if i["customers"]]
     names = {nkey(c["name"]) for i in data["industries"] for c in i["customers"]}
-    data["issues"] = [x for x in data["issues"] if not x.get("customer") or nkey(x["customer"]) in names]
-    for k in keep.keys() - hit:
-        data["issues"].append({"industry": "", "customer": keep[k], "field": "客户范围", "raw": "config.KEEP_CUSTOMERS",
-                               "msg": "保留名单中的客户在盘点表中找不到，也未在 EXTRA_CUSTOMERS 中配置，未展示", "level": "warn"})
+    prog_names = {nkey(c["name"]) for i in data["industries"] for c in i["customers"] if c["staff"].get("progress")}
+    data["issues"] = [x for x in data["issues"] if (not x.get("customer") or nkey(x["customer"]) in names)
+                      and not (x["field"] == "adq专职投手数量" and nkey(x["customer"]) in prog_names and x["msg"].startswith(("按「专职」识别", "计 ")))]
+    for nm, c in found.items():
+        if not c:
+            data["issues"].append({"industry": "", "customer": nm, "field": "客户范围", "raw": keep_src,
+                                   "msg": "名单中的客户在行业 sheet 中找不到，也未在 EXTRA_CUSTOMERS 中配置，未展示", "level": "warn"})
+
+
+def find_cust(data, name):
+    """按简称/别名精确匹配（不区分大小写）；匹配不上时取唯一的包含关系（如「凯本恩」↔「广州凯本恩贸易有限公司」）。"""
+    k = nkey(name)
+    hit = alias_index(data).get(k)
+    if hit:
+        return hit[0]
+    cands = [c for i in data["industries"] for c in i["customers"]
+             if any(len(a) >= 2 and len(k) >= 2 and (k in a or a in k) for a in (nkey(x) for x in c["aliases"] + [c["name"]]))]
+    return cands[0] if len(cands) == 1 else None
 
 
 def find_book(arg):
     """客户数据：--perf 指定 > input/ 与桌面中文件名日期最新的一份（同日期取修改时间最新）。"""
     if arg:
         return Path(arg)
-    fs = [p for d in (C.INPUT_DIR, C.DESKTOP) if d.exists() for p in d.glob(C.PERF_BOOK_GLOB) if not p.name.startswith("~$")]
+    globs = [C.PERF_BOOK_GLOB] if isinstance(C.PERF_BOOK_GLOB, str) else C.PERF_BOOK_GLOB
+    fs = {p for d in (C.INPUT_DIR, C.DESKTOP) if d.exists() for g in globs for p in d.glob(g)
+          if not p.name.startswith("~$") and book_date(p)}
     if not fs:
         return None
     return max(fs, key=lambda p: (book_date(p) or dt.date.min, p.stat().st_mtime))
@@ -175,26 +212,41 @@ def load_book(p: Path, data):
         name_col = next((j for j, h in enumerate(hdr) if h in ("客户简称", "主计客户简称", "客户")), None)
         if name_col is None:
             raise ValueError(f"{p.name}/{sn} 未找到客户简称列；表头：{rows[0]}")
-        cols = {}
+        cols, rates = {}, {}
         for j, h in enumerate(hdr):
             if "对比" in h or "变化" in h:
                 continue
             for pre, (ck, pk) in metrics.items():
                 if h.startswith(norm(pre)) and ck not in cols:
                     cols[ck] = j
-                    if j + 1 < len(hdr) and "对比值" in hdr[j + 1]:
+                    nxt = hdr[j + 1] if j + 1 < len(hdr) else ""
+                    if "对比值" in nxt:
                         cols[pk] = j + 1
+                    elif "变化率" in nxt:
+                        rates[pk] = (j + 1, ck)  # 只给变化率：对比值 = 本期 ÷ (1 + 变化率)
         if not cols:
             raise ValueError(f"{p.name}/{sn} 未找到任何指标列（{list(metrics)}）；表头：{rows[0]}")
         for pre, (ck, pk) in metrics.items():
-            if ck in cols and pk not in cols:
+            if ck in cols and pk not in cols and pk not in rates:
                 data["issues"].append({"industry": "", "customer": "", "field": f"{tag}数据/{ck}", "raw": f"{p.name}/{sn}", "msg": f"「{pre}」后没有对比值列，同环比显示待补充", "level": "warn"})
-        total, sums, unmatched = None, {k: 0.0 for k in cols}, []
+        if rates:
+            data["issues"].append({"industry": "", "customer": "", "field": f"{tag}数据", "raw": f"{p.name}/{sn}",
+                                   "msg": "该 sheet 只给变化率，对比期 = 本期 ÷ (1 + 变化率) 反推（「+∞」= 对比期为 0），汇总层仍先加总再算", "level": "info"})
+        total, sums, unmatched = None, {k: 0.0 for k in list(cols) + list(rates)}, []
         for r in rows[1:]:
             nm = str(r[name_col] if name_col < len(r) else "").strip()
             if not nm:
                 continue
             vals = {k: book_num(r[j]) if j < len(r) else None for k, j in cols.items()}
+            for pk, (rj, ck) in rates.items():
+                cur, rv = vals.get(ck), (r[rj] if rj < len(r) else None)
+                rt = to_num(rv)
+                if isinstance(rv, str) and "∞" in rv:
+                    vals[pk] = 0.0
+                elif cur is not None and rt is not None and rt != -1:
+                    vals[pk] = cur / (1 + rt)
+                else:
+                    vals[pk] = None
             if nm == C.PERF_BOOK_TOTAL_ROW:
                 total = vals
                 continue
@@ -212,7 +264,10 @@ def load_book(p: Path, data):
             for c in targets:
                 seen.add((tag, id(c)))
         for nm in unmatched:
-            data["issues"].append({"industry": "", "customer": nm, "field": f"{tag}数据", "raw": f"{p.name}/{sn}", "msg": "客户数据中的客户不在看板客户范围内，未计入", "level": "warn"})
+            ex = nkey(nm) in set(data.get("excluded", []))
+            data["issues"].append({"industry": "", "customer": nm, "field": f"{tag}数据", "raw": f"{p.name}/{sn}",
+                                   "msg": "盘点表中有该客户、但已按客户名单剔除，消耗数据未计入" if ex else "客户数据中的客户不在看板客户范围内，未计入",
+                                   "level": "info" if ex else "warn"})
         n_all = sum(len(i["customers"]) for i in data["industries"])
         n_hit = sum(1 for (t, _) in seen if t == tag)
         if total:
