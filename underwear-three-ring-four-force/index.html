@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>天一（南极人 × 草本初色店群）· 三环四力经营诊断 v2</title>
+<style>
+:root{
+  --ink:#1b1a19;--ink2:#3d3a37;--ink3:#6b6560;--ink4:#9c948d;
+  --paper:#f7f4f0;--card:#fff;--line:#e6ded4;--line2:#f0eae3;
+  --rose:#8e2f56;--rose-l:#c2607f;--rose-bg:#f8ecf1;
+  --green:#2f5d50;--green-bg:#e7f0ec;
+  --gold:#a1741f;--gold-bg:#f8f0df;
+  --red:#b0452c;--red-bg:#f9e9e4;
+  --blue:#2e4a6b;--blue-bg:#e9eff6;
+  --r:12px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:"Songti SC","Noto Serif SC",Georgia,serif;margin:0;font-weight:700;letter-spacing:.01em}
+.num{font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px 100px}
+
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(150deg,#2b1a22 0%,#4a2233 52%,#6b3450 100%);color:#fff;padding:52px 0 40px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:520px;height:520px;border-radius:50%;
+  background:radial-gradient(circle,rgba(194,96,127,.26),transparent 68%)}
+.hero-in{max-width:1180px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+.hero .kicker{font-size:12px;letter-spacing:.22em;color:#d9a8b9;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-size:38px;line-height:1.24;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:#f0c3d3}
+.hero .sub{margin-top:14px;font-size:15px;color:#e0c6cf;max-width:820px;line-height:1.8}
+.hero .meta{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px}
+.hero .meta span{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.17);
+  padding:5px 12px;border-radius:99px;color:#f3dde5}
+
+/* ---------- verdict ---------- */
+.verdict{margin:-26px auto 0;position:relative;z-index:2;background:#fff;border:1px solid var(--line);
+  border-radius:14px;box-shadow:0 18px 44px -26px rgba(74,34,51,.42);padding:26px 30px;max-width:1136px}
+.verdict .vt{font-size:11.5px;letter-spacing:.16em;color:var(--rose);margin-bottom:9px}
+.verdict p{margin:0;font-size:16.5px;line-height:1.82;color:var(--ink2)}
+.verdict p b{color:var(--ink);font-weight:700}
+.verdict p mark{background:linear-gradient(transparent 62%,#f7e2ea 62%);color:var(--ink);padding:0 2px}
+
+/* ---------- kpi ---------- */
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:11px;margin:18px 0 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:11px;padding:15px 15px 13px;position:relative}
+.kpi .kl{font-size:11.8px;color:var(--ink4);line-height:1.4;min-height:32px}
+.kpi .kv{font-family:ui-monospace,monospace;font-size:23px;font-weight:600;letter-spacing:-.02em;margin-top:4px;line-height:1.15}
+.kpi .kv small{font-size:12px;font-weight:400;color:var(--ink3);margin-left:2px}
+.kpi .kc{font-size:11.6px;margin-top:5px;line-height:1.5}
+.kpi.good .kv{color:var(--green)} .kpi.warn .kv{color:var(--gold)} .kpi.bad .kv{color:var(--red)}
+.kpi .kc i{font-style:normal;font-family:ui-monospace,monospace}
+.up{color:var(--green)} .down{color:var(--red)} .flat{color:var(--ink4)}
+
+/* ---------- section ---------- */
+.sec{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin-top:20px;overflow:hidden}
+.sec-h{display:flex;align-items:baseline;gap:13px;padding:20px 28px 15px;border-bottom:1px solid var(--line2);
+  background:linear-gradient(180deg,#fff,#fdfbf9)}
+.sec-h .n{font-family:ui-monospace,monospace;font-size:11.5px;color:var(--rose);letter-spacing:.1em}
+.sec-h h2{font-size:21px}
+.sec-h .hint{font-size:12.4px;color:var(--ink4);margin-left:auto;text-align:right;line-height:1.5;max-width:50%}
+.sec-b{padding:24px 28px 28px}
+
+/* ---------- narrative ---------- */
+.lead{font-size:15.5px;line-height:1.85;color:var(--ink2);margin:0 0 18px}
+.lead b{color:var(--ink)}
+.lead strong{color:var(--rose);font-weight:700}
+.note{font-size:12.6px;color:var(--ink3);line-height:1.7;background:#fbf8f5;border-left:3px solid var(--line);
+  padding:11px 15px;border-radius:0 8px 8px 0;margin:16px 0 0}
+.note b{color:var(--ink2)}
+
+/* ---------- table ---------- */
+.tw{overflow-x:auto;margin:6px -4px 0;padding:0 4px}
+table{width:100%;border-collapse:collapse;font-size:13.2px}
+th{background:#faf6f2;color:var(--ink3);font-weight:600;font-size:11.8px;letter-spacing:.03em;
+  text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px 11px;border-bottom:1px solid #f5f0ea;vertical-align:top;line-height:1.55}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#fdfaf8}
+td.r,th.r{text-align:right;font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.c,th.c{text-align:center}
+tfoot td{background:#faf6f2;font-weight:600;border-top:1px solid var(--line)}
+.tname{font-weight:600;color:var(--ink)}
+.tsub{font-size:11.5px;color:var(--ink4);display:block;line-height:1.45;margin-top:1px;white-space:normal}
+
+.badge{font-size:11px;padding:2px 8px;border-radius:99px;font-weight:600;white-space:nowrap;display:inline-block}
+.b-g{background:var(--green-bg);color:var(--green)}
+.b-y{background:var(--gold-bg);color:var(--gold)}
+.b-r{background:var(--red-bg);color:var(--red)}
+.b-n{background:#f0ece7;color:var(--ink4)}
+.b-b{background:var(--blue-bg);color:var(--blue)}
+
+/* ---------- ring cards ---------- */
+.rings{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:6px}
+.ring{border:1px solid var(--line);border-radius:11px;padding:17px 18px 15px;background:linear-gradient(180deg,#fff,#fdfbf9)}
+.ring .rt{font-size:11px;letter-spacing:.12em;color:var(--rose);margin-bottom:6px}
+.ring h3{font-size:16.5px;margin-bottom:3px}
+.ring .rd{font-size:11.8px;color:var(--ink4);line-height:1.5;min-height:34px}
+.ring .rs{display:flex;align-items:baseline;gap:7px;margin-top:10px}
+.ring .rs b{font-family:ui-monospace,monospace;font-size:30px;line-height:1;letter-spacing:-.03em}
+.ring .rs span{font-size:11.8px;color:var(--ink4)}
+.ring .rbar{height:5px;background:#efe8e1;border-radius:3px;overflow:hidden;margin-top:11px}
+.ring .rbar i{display:block;height:100%;border-radius:3px}
+.ring .rn{margin-top:9px;font-size:12.2px;color:var(--ink3);line-height:1.6}
+
+/* ---------- weak points ---------- */
+.wp{border:1px solid var(--line);border-radius:10px;padding:15px 17px;margin-bottom:11px;background:#fff;position:relative}
+.wp.p1{border-left:3px solid var(--red)}
+.wp.p2{border-left:3px solid var(--gold)}
+.wp.p3{border-left:3px solid #b9b0a6}
+.wp .wtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:7px}
+.wp .rank{font-family:ui-monospace,monospace;font-size:11px;font-weight:700;color:#fff;background:var(--ink3);
+  padding:1px 7px;border-radius:4px}
+.wp.p1 .rank{background:var(--red)} .wp.p2 .rank{background:var(--gold)}
+.wp .wn{font-size:15px;font-weight:700}
+.wp .wr{font-size:11.4px;color:var(--ink4)}
+.wp .wsc{margin-left:auto;font-family:ui-monospace,monospace;font-size:12px;color:var(--ink3)}
+.wp .we{font-size:13.4px;color:var(--ink2);line-height:1.72}
+.wp .we b{color:var(--ink);font-family:ui-monospace,monospace;font-weight:600}
+.wp .wa{margin-top:9px;background:#fbf9f6;border-radius:7px;padding:9px 12px;font-size:12.6px;color:var(--ink3);line-height:1.65}
+.wp .wa b{color:var(--rose);font-weight:600}
+
+/* ---------- two col ---------- */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.cols3{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:16px}
+
+/* ---------- bar rows ---------- */
+.bars{margin-top:4px}
+.brow{display:grid;grid-template-columns:132px 1fr 86px;gap:11px;align-items:center;padding:5px 0;font-size:12.8px}
+.brow .bl{color:var(--ink2);line-height:1.35}
+.brow .bt{height:16px;background:#f4efea;border-radius:4px;overflow:hidden;position:relative}
+.brow .bt i{display:block;height:100%;border-radius:4px}
+.brow .bv{font-family:ui-monospace,monospace;font-size:12px;text-align:right;color:var(--ink2)}
+
+/* ---------- gap chip ---------- */
+.gap{font-family:ui-monospace,monospace;font-size:11.6px;font-weight:600;padding:1px 6px;border-radius:4px;white-space:nowrap}
+.gap.p{background:var(--green-bg);color:var(--green)}
+.gap.m{background:var(--red-bg);color:var(--red)}
+.gap.z{background:#f0ece7;color:var(--ink4)}
+
+/* ---------- action ---------- */
+.act{border:1px solid var(--line);border-radius:11px;margin-bottom:13px;overflow:hidden;background:#fff}
+.act>.ah{display:flex;align-items:center;gap:11px;padding:13px 17px;background:#fbf8f5;border-bottom:1px solid var(--line2)}
+.act .an{font-family:ui-monospace,monospace;font-size:11px;font-weight:700;color:#fff;background:var(--rose);
+  padding:2px 8px;border-radius:5px}
+.act .at{font-size:15px;font-weight:700}
+.act .ab{margin-left:auto;display:flex;gap:6px}
+.act .ac{padding:14px 17px 16px}
+.act .ac p{margin:0 0 9px;font-size:13.6px;line-height:1.75;color:var(--ink2)}
+.act .ac p:last-child{margin-bottom:0}
+.act .ac b{color:var(--ink)}
+.act .ac .kv{font-family:ui-monospace,monospace;color:var(--rose);font-weight:600}
+.act .ac ul{margin:6px 0 0;padding-left:19px;font-size:13.2px;line-height:1.78;color:var(--ink2)}
+.act .ac li{margin-bottom:4px}
+
+/* ---------- blank ---------- */
+.blank{border:1px dashed #d8cec3;border-radius:9px;padding:14px 16px;background:#fdfbf9;font-size:13px;
+  color:var(--ink4);line-height:1.7}
+.blank b{color:var(--ink3)}
+
+/* ---------- force cards ---------- */
+.force{border:1px solid var(--line);border-radius:13px;margin-top:18px;overflow:hidden;background:#fff}
+.force>.fh{display:flex;align-items:center;gap:12px;padding:17px 24px;background:linear-gradient(100deg,#fbf8f5,#fdfbf9);
+  border-bottom:1px solid var(--line2);flex-wrap:wrap}
+.force .fn2{font-family:ui-monospace,monospace;font-size:20px;font-weight:700;color:var(--rose);line-height:1}
+.force .ft{font-size:19px;font-weight:700}
+.force .fs{font-size:12.6px;color:var(--ink3);line-height:1.5}
+.force .fb{margin-left:auto;display:flex;gap:6px;align-items:center}
+.force .fbody{padding:20px 24px 22px}
+.force .fbody>h4{font-size:14px;color:var(--rose);margin:16px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line2)}
+.force .fbody>h4:first-child{margin-top:0}
+.force .fbody p{font-size:14px;line-height:1.82;color:var(--ink2);margin:0 0 12px}
+.force .fbody p b{color:var(--ink)}
+.force .fbody ul{margin:6px 0 12px;padding-left:20px;font-size:13.6px;line-height:1.8;color:var(--ink2)}
+.force .fbody li{margin-bottom:5px}
+
+/* ---------- overview matrix ---------- */
+.ov{display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:11px;overflow:hidden;margin-bottom:6px}
+.ovr{display:grid;grid-template-columns:96px 1fr 150px;gap:0;border-bottom:1px solid var(--line2)}
+.ovr:last-child{border-bottom:none}
+.ovr>div{padding:11px 15px;font-size:13.2px;line-height:1.6}
+.ovr .oc{background:#faf7f4;font-weight:600;font-size:13px;display:flex;align-items:center;gap:7px;border-right:1px solid var(--line2)}
+.ovr .oc i{font-style:normal;font-family:ui-monospace,monospace;font-size:15px;color:var(--rose)}
+.ovr .os{font-family:ui-monospace,monospace;font-size:12.4px;color:var(--ink3);display:flex;align-items:center;justify-content:flex-end;text-align:right}
+.ovr .om{color:var(--ink2)}
+.ovr .om b{color:var(--ink)}
+.ovr.hd>div{background:#f4efe9;font-size:11.4px;letter-spacing:.08em;color:var(--ink3);padding:8px 15px}
+
+/* ---------- footnote ---------- */
+.fn{margin-top:26px;padding:20px 24px;background:#fff;border:1px solid var(--line);border-radius:var(--r);
+  font-size:12.6px;color:var(--ink3);line-height:1.85}
+.fn h3{font-size:14px;margin-bottom:9px;color:var(--ink2)}
+.fn ol{margin:0;padding-left:20px}
+.fn li{margin-bottom:5px}
+.fn code{font-family:ui-monospace,monospace;font-size:11.6px;background:#f4efe9;padding:1px 5px;border-radius:4px;color:var(--ink2)}
+
+@media (max-width:1080px){
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .rings{grid-template-columns:1fr}
+  .cols,.cols3{grid-template-columns:1fr}
+  .hero h1{font-size:29px}
+  .ovr{grid-template-columns:80px 1fr}
+  .ovr .os{grid-column:2;justify-content:flex-start}
+}
+@media (max-width:640px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .wrap{padding:0 14px 70px}
+  .sec-b{padding:18px 16px 22px}
+  .sec-h{padding:16px 16px 12px;flex-wrap:wrap}
+  .sec-h .hint{margin-left:0;max-width:100%;text-align:left}
+  .hero h1{font-size:24px}
+  .verdict{padding:20px 18px;margin:-18px 8px 0}
+  .brow{grid-template-columns:100px 1fr 74px}
+  .force .fbody{padding:16px}
+}
+/* 待客户补充的留白框 */
+.ask{margin-top:7px;padding:5px 10px;border:1px dashed #d9c48a;border-radius:6px;
+  background:#fffdf6;color:#8a6d1f;font-size:12px;line-height:1.6}
+.ask b{color:#7a5b17;font-weight:600}
+.tabnote{font-size:12.3px;color:var(--ink4);line-height:1.75;margin:0 0 12px}
+.tabnote b{color:var(--ink3)}
+
+/* ---------- 四力三栏大框（数据表现 | 诊断归因 | 解法打法） ---------- */
+.fcols{display:grid;grid-template-columns:1fr 1fr 1.06fr;gap:0;
+  border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:14px;background:#fff}
+.fcol{padding:0;border-right:1px solid var(--line2);min-width:0}
+.fcol:last-child{border-right:none}
+.fcol>.ch{padding:9px 14px;font-size:11.8px;letter-spacing:.06em;font-weight:600;
+  background:#f7f2ec;color:var(--ink3);border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:7px}
+.fcol>.ch i{font-style:normal;font-family:ui-monospace,monospace;font-size:11px;
+  background:var(--ink3);color:#fff;padding:1px 6px;border-radius:4px}
+.fcol.c1>.ch{background:#f4efe9} .fcol.c1>.ch i{background:#8b8078}
+.fcol.c2>.ch{background:#fbf1f4} .fcol.c2>.ch i{background:var(--rose)}
+.fcol.c3>.ch{background:#eef4f1} .fcol.c3>.ch i{background:var(--green)}
+.fcol>.cb{padding:13px 14px 15px;font-size:12.9px;line-height:1.72;color:var(--ink2)}
+.fcol>.cb p{margin:0 0 9px}
+.fcol>.cb p:last-child{margin-bottom:0}
+.fcol>.cb b{color:var(--ink)}
+.fcol>.cb .hd{font-size:12.2px;font-weight:700;color:var(--ink3);margin:0 0 5px;
+  padding-bottom:3px;border-bottom:1px dashed var(--line2)}
+.fcol>.cb .hd:not(:first-child){margin-top:12px}
+.fcol>.cb ul{margin:4px 0 8px;padding-left:16px}
+.fcol>.cb li{margin-bottom:4px}
+.fcol>.cb .num{font-family:ui-monospace,monospace;font-weight:600;color:#b0452c}
+.fcol>.cb .num.g{color:var(--green)}
+.fcol>.cb .mini{font-size:11.8px;color:var(--ink4);line-height:1.6}
+/* 右列执行卡 */
+.todo{border:1px solid #dfe7e2;border-radius:8px;background:#fbfdfc;padding:9px 11px;margin-top:9px}
+.todo .tt2{font-size:11.6px;font-weight:700;color:var(--green);margin-bottom:5px;letter-spacing:.03em}
+.todo ol{margin:0;padding-left:15px;font-size:12.4px;line-height:1.68}
+.todo li{margin-bottom:3px}
+.toolcard{border:1px solid #d3dfe9;border-left:3px solid var(--blue);border-radius:0 8px 8px 0;background:#f8fafc;padding:8px 11px;margin-top:9px;font-size:12.4px;line-height:1.7}
+.toolcard>b{color:var(--blue)}
+.toolcard .tf{display:inline-block;font-family:ui-monospace,monospace;font-size:11.8px;background:#fff;border:1px solid #d7e1ec;border-radius:5px;padding:1px 7px;margin:3px 4px 3px 0;color:var(--blue)}
+.toolcard .trow{margin:4px 0 2px;display:flex;flex-wrap:wrap;gap:2px 0}
+.toolcard ul{margin:4px 0 0;padding-left:15px}
+.toolcard li{margin-bottom:2px}
+/* 三栏在窄屏塌陷 */
+@media (max-width:1080px){
+  .fcols{grid-template-columns:1fr}
+  .fcol{border-right:none;border-bottom:1px solid var(--line2)}
+  .fcol:last-child{border-bottom:none}
+}
+
+/* ---------- 导览卡（纯导航） ---------- */
+.nav3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:4px 0 8px}
+.navc{border:1px solid var(--line);border-radius:10px;padding:13px 15px;background:#fff}
+.navc .nh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.navc .nh i{font-style:normal;font-family:ui-monospace,monospace;font-size:15px;color:var(--rose)}
+.navc .nh span{font-size:14.5px;font-weight:700}
+.navc .nb{font-size:11.4px;padding:1px 8px;border-radius:99px;font-weight:600;margin-left:auto;white-space:nowrap}
+.navc .nw{font-size:12.9px;color:var(--ink2);line-height:1.62;margin-bottom:7px}
+.navc .np{font-size:11.6px;color:var(--ink4);border-top:1px dashed var(--line2);padding-top:6px}
+.navc .np b{color:var(--rose)}
+
+.nav4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+.nav4c{border:1px solid var(--line);border-radius:10px;padding:12px 13px;background:#fff;position:relative}
+.nav4c .o{font-family:ui-monospace,monospace;font-size:11px;color:var(--ink4);letter-spacing:.08em}
+.nav4c .t{font-size:14px;font-weight:700;margin:2px 0 4px;display:flex;align-items:center;gap:6px}
+.nav4c .t em{font-style:normal;font-size:10.5px;padding:1px 6px;border-radius:99px;font-weight:600}
+.nav4c .r{font-size:12.4px;color:var(--ink2);line-height:1.6}
+.nav4c.p0{border-top:3px solid var(--red)} .nav4c.p1{border-top:3px solid var(--gold)}
+.nav4c.p0 .t em{background:var(--red-bg);color:var(--red)}
+.nav4c.p1 .t em{background:var(--gold-bg);color:var(--gold)}
+@media (max-width:1080px){ .nav3{grid-template-columns:1fr} .nav4{grid-template-columns:1fr 1fr} }
+@media (max-width:640px){ .nav4{grid-template-columns:1fr} }
+
+/* ---------- 定调块 ---------- */
+.tone{border-left:3px solid var(--gold);background:#fffdf7;border-radius:0 8px 8px 0;
+  padding:11px 15px;margin:0 0 13px;font-size:13.3px;line-height:1.78;color:var(--ink2)}
+.tone .tl{font-size:11.4px;font-weight:700;letter-spacing:.08em;color:var(--gold);margin-bottom:4px}
+.tone b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-in">
+    <div class="kicker">三环四力 · 客户经营诊断 · No.02 · v2 版</div>
+    <h1>天一（南极人 × 草本初色店群）<br><em>三环找欠缺，四力补拉新与质量</em></h1>
+    <div class="sub">16 家小店、两套品牌矩阵，5 个半月做到 4,183 万。<b>每一层漏斗都跑赢行业标杆，唯独老客只剩 1.5%。</b>本报告按「三环定位 → 四力归因 → 动作落地」的顺序组织：先看哪一环漏，再看是哪个力没跟上，最后给可执行的动作与验证指标；解法中已有把握的写明，没有把握的明确留白，由客户补充。</div>
+    <div class="meta">
+      <span>诊断期 2026-07-01 ～ 2026-12-12（165 天）</span>
+      <span>对比期 2026-01-17 ～ 2026-06-30（165 天）</span>
+      <span>口径：视频号小店 · 名义成交</span>
+      <span>数据源：客户提供 3 张 Excel + 1 份新老客洞察</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="verdict">
+    <div class="vt">一句话结论</div>
+    <p>天一的增长是<mark>真实且高效的</mark>——漏斗每一层都跑赢标杆，退款率还比行业低 9.3 个百分点。但它的生意模型是<b>「用广告买新客、用新客冲 GMV、用低价承接」</b>：新客占成交 98.5%，月复购 1.8%（标杆 22.2%），广告成交占全店 60.1%（标杆 13.0%）。<mark>这不是增长质量的问题，是增长结构的问题</mark>——一旦投放停下，池子里没有水。所以四力的优先级很清楚：<b>先修品牌力（拉新引擎缺失）与商品力（退款侵蚀 + 货架老化），再放大内容力与投放力这两个长板。</b></p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi good">
+      <div class="kl">成交金额（名义）</div>
+      <div class="kv">4,183<small>万</small></div>
+      <div class="kc up"><i>+548.2%</i> 同比</div>
+    </div>
+    <div class="kpi good">
+      <div class="kl">净成交 GSV（扣退款）</div>
+      <div class="kv">2,941<small>万</small></div>
+      <div class="kc flat">净留存 <i>70.3%</i></div>
+    </div>
+    <div class="kpi warn">
+      <div class="kl">退款率</div>
+      <div class="kv">29.69<small>%</small></div>
+      <div class="kc up">优于标杆 <i>−9.3pp</i></div>
+    </div>
+    <div class="kpi bad">
+      <div class="kl">月复购率</div>
+      <div class="kv">1.8<small>%</small></div>
+      <div class="kc down">标杆 22.2%<i>（−20.5pp）</i></div>
+    </div>
+    <div class="kpi bad">
+      <div class="kl">新客成交占比</div>
+      <div class="kv">98.5<small>%</small></div>
+      <div class="kc down">标杆 25.0%<i>（+73.5pp）</i></div>
+    </div>
+    <div class="kpi bad">
+      <div class="kl">广告成交占全店</div>
+      <div class="kv">60.1<small>%</small></div>
+      <div class="kc down">标杆 13.0%<i>（+47.1pp）</i></div>
+    </div>
+  </div>
+
+  <!-- ================= ⓪ ================= -->
+  <section class="sec">
+    <div class="sec-h"><span class="n">⓪</span><h2>一页导览：诊断主线与四力优先级</h2>
+      <span class="hint">本页只做导航，不复述数据——所有数字都在后文对应章节</span></div>
+    <div class="sec-b">
+      <p class="lead"><b>读这份报告的顺序是：先看本页定位问题，再按四力顺序读解法。</b>三环负责定位（哪一环漏、漏多少），四力负责归因与解法（是哪个动作没做、怎么补），最后一页收成一条破局主线。<strong>本页不出现任何数据——如果只想看结论，读本页；要验证结论，往后翻。</strong></p>
+
+      <h4 style="font-size:13px;margin:0 0 9px;color:var(--rose);letter-spacing:.04em">▍三环：环名 + 判定 + 短板 + 指向哪个力</h4>
+      <div class="nav3">
+        <div class="navc">
+          <div class="nh"><i>❶</i><span>一环 · 经营地盘</span><span class="nb" style="background:var(--red-bg);color:var(--red)">增长不健康</span></div>
+          <div class="nw">规模在翻倍，但客人只来一次——漏斗每一层都在赢，唯独留不下人。</div>
+          <div class="np">指向 → <b>商品力 · 品牌力</b></div>
+        </div>
+        <div class="navc">
+          <div class="nh"><i>❷</i><span>二环 · 经营触点</span><span class="nb" style="background:var(--gold-bg);color:var(--gold)">结构切换期</span></div>
+          <div class="nw">直播一个触点独大，货架与私域两个承接位几乎空着。</div>
+          <div class="np">指向 → <b>内容力 · 商品力</b></div>
+        </div>
+        <div class="navc">
+          <div class="nh"><i>❸</i><span>三环 · 商流放大</span><span class="nb" style="background:var(--green-bg);color:var(--green)">效率健康</span></div>
+          <div class="nw">钱没花超、人买得不贵，但买来的人接不住——加投只会放大浪费。</div>
+          <div class="np">指向 → <b>投放力（结构优化）</b></div>
+        </div>
+      </div>
+
+      <h4 style="font-size:13px;margin:22px 0 0;color:var(--rose);letter-spacing:.04em">▍四力：列序即优先级序，左边先做</h4>
+      <div class="nav4">
+        <div class="nav4c p0">
+          <div class="o">PRIORITY 01</div>
+          <div class="t">商品力 <em>P0 · 根因</em></div>
+          <div class="r">货盘里没有「值得再买一次」的东西。不修货，后面三力无处发力。</div>
+        </div>
+        <div class="nav4c p0">
+          <div class="o">PRIORITY 02</div>
+          <div class="t">品牌力 <em>P0 · 承接</em></div>
+          <div class="r">不是拉新不足，是拉来没有第二次。承接商品力，管留存与关系。</div>
+        </div>
+        <div class="nav4c p1">
+          <div class="o">PRIORITY 03</div>
+          <div class="t">内容力 <em>P1 · 放大</em></div>
+          <div class="r">局部极强、整体不可复制。把单账号的能力变成六账号的标准动作。</div>
+        </div>
+        <div class="nav4c p1">
+          <div class="o">PRIORITY 04</div>
+          <div class="t">投放力 <em>P1 · 横切</em></div>
+          <div class="r">采买强、承接弱。它修不了根，只能放大已经修好的部分。</div>
+        </div>
+      </div>
+
+      <div class="note" style="margin-top:20px"><b>为什么顺序是「商品力 → 品牌力 → 内容力 → 投放力」：</b>四力不是并列关系，是有依赖的——<b>商品力是根</b>（货盘结构决定有没有复购理由），<b>品牌力是果</b>（有理由才谈得上把一次成交变成关系），<b>内容力是「讲得出来」</b>（把已验证的话术变成可复制的标准动作），<b>投放力是「买得到人」</b>（放大器，只能放大已经修好的部分）。<strong>货盘里没有值得再买的东西，后面三个力使多大劲，都只是在给漏水的桶加水。</strong></div>
+    </div>
+  </section>
+
+  <!-- ================= 一 ================= -->
+  <section class="sec">
+    <div class="sec-h"><span class="n">一</span><h2>类目大盘与机会（定调）</h2>
+      <span class="hint">本节是背景陈述，不做标的拆解；具体数值见 Excel 底板</span></div>
+    <div class="sec-b">
+      <p class="lead"><b>先说行业，再说天一。</b>这一节的作用是给整份报告定一个基调：<b>天一的增长发生在什么样的行业环境里</b>。它不回答「天一哪里有问题」——那是后文三环的事。所以本节不给客户数、不列头部消耗量级、不点名任何同量级客户：<strong>那是客户自己的数据，不是行业事实，混在一起会让「行业在涨」和「我在涨」两件事互相污染。</strong></p>
+
+      <div class="tone">
+        <div class="tl">大盘趋势</div>
+        视频号内衣类目正处在明确的上升通道——平台把流量往服饰与贴身衣物品类倾斜，大促周期（双 11、年货节）的流量成本显著低于平销期。<b>这意味着两件事</b>：<b>①</b> 天一的 +548% 增长不是孤例，行业整体在涨，所以「涨得快」本身不能证明经营得好；<b>②</b> 流量便宜的时候，谁能在这一波把「拉新引擎 + 沉淀通道」装上，谁就能在下一波成本回升时活下来。<strong>这也是本报告把「留存」而非「拉新」放在第一位的原因——拉新是天时，留存才是本事。</strong>
+      </div>
+
+      <div class="tone" style="border-left-color:var(--blue);background:#f8fbfe">
+        <div class="tl" style="color:var(--blue)">行业增长参考（概括化）</div>
+        按 KPI 二级行业口径，本期内衣类目的<b>月度消耗与下单金额同比增幅在六到七成区间</b>，整体规模<b>从千万级迈上亿级</b>。<b>具体分月数值不写进正文，见 Excel 底板。</b>这样处理的原因是：行业盘子的绝对数对天一的决策没有直接用处，<b>有用的只是「行业在涨、涨多快」这个量级感</b>——把它写成精确数字，反而会让人误以为我们在做行业对标拆解，而我们手上并没有同量级客户的可比数据。
+      </div>
+
+      <div class="tone" style="border-left-color:var(--ink4);background:#fafafa">
+        <div class="tl" style="color:var(--ink3)">品类特性（占位，待客户运营口径确认后填）</div>
+        内衣（文胸 / 女士内裤 / 保暖背心 / 收腹裤）在视频号属于「<b>高复购、低决策成本、强直播适配</b>」的成熟品类：漏斗效率天然高，只要货对、人准，转化不是瓶颈；复购周期 3–6 个月，单客可被多次触达；<b>价格带与效果承诺是退款的主要来源</b>——功效型话术卖得越猛，退款越重。
+        <div class="ask"><b>待客户补充：</b>本行的品类判定是我们的行业观察，不是客户数据。若客户有运营侧口径（例如本品类在自家店的真实复购周期、退货主因分布），请补充，我替换为事实描述；<b>未补充前，本行保留为「观察」，不作为后文论证依据。</b></div>
+      </div>
+
+      <p class="lead" style="margin-top:20px"><b>定调一句话：</b>天一的成绩要放在「行业在涨」的背景下看，它的短板要放在「留存」这个单一方向上找。<strong>下一节进入三环，那里才有天一的真实数字。</strong></p>
+
+      <div class="note"><b>一处方法说明（为什么本节没有品牌/门店结构表）：</b>品牌矩阵与门店分化属于<b>客户内部结构</b>，不是行业事实。把它们放进「类目大盘」会让读者误以为那是行业对标结论。<b>这两组数据已移至「❶ 一环 · 经营地盘」的「门店结构分化」小节，并对门店名做了匿名化处理（店铺 A–P），仅保留角色标签（样板店 / 最大店 / 达播为主等）</b>——客户内部可以自行对号入座，对外交付时不暴露具体店名。</div>
+    </div>
+  </section>
+
+  <!-- ================= 二 ================= -->
+  <section class="sec">
+    <div class="sec-h"><span class="n">二</span><h2>经营三环 · 诊断总结</h2>
+      <span class="hint">评分口径与《02_三环四力诊断工具》完全一致：单指标 0–100 分，环内按影响权重加权</span></div>
+    <div class="sec-b">
+      <p class="lead">把天一的数据灌进诊断工具的 49 项指标，<b>完整采集 30 项、缺 19 项</b>（缺的主要是素材层与品牌资产层，客户目前不提供投放后台明细）。<strong>三环综合 71.1 分，属于「跑得很快但没修地基」的类型。</strong>一环 77.0 分看着最高，其实是被 548% 的同比和优秀漏斗拉上去的，它的复购与老客两项几乎零分。</p>
+
+      <div class="rings">
+        <div class="ring">
+          <div class="rt">RING 01</div>
+          <h3>❶ 一环 · 经营地盘</h3>
+          <div class="rd">人群从哪来、来了留不留得住。曝光、进房、点击、成交、复购是否在同一条链上顺畅。</div>
+          <div class="rs"><b style="color:#a1741f">77.0</b><span>/ 100 · 权重 40%</span></div>
+          <div class="rbar"><i style="width:77%;background:#c9a227"></i></div>
+          <div class="rn">漏斗上口极强（进房率 43.12%、点击成交 27.62%），下口断裂（复购 1.8%、老客同比 −73.7%）。</div>
+        </div>
+        <div class="ring">
+          <div class="rt">RING 02</div>
+          <h3>❷ 二环 · 经营触点</h3>
+          <div class="rd">人货场承接：渠道结构是否均衡、货架能不能兜住、私域有没有接住。</div>
+          <div class="rs"><b style="color:#a1741f">67.0</b><span>/ 100 · 权重 35%</span></div>
+          <div class="rbar"><i style="width:67%;background:#c9a227"></i></div>
+          <div class="rn">直播 75.84% 达标、短视频 10.34% 超额，但货架只有 1.32%（健康 10–25%）、私域 1.45%，两个承接位几乎空缺。</div>
+        </div>
+        <div class="ring">
+          <div class="rt">RING 03</div>
+          <h3>❸ 三环 · 商流放大</h3>
+          <div class="rd">付费杠杆：费比、ROI、渗透率、素材供给与集中度。</div>
+          <div class="rs"><b style="color:#a1741f">67.3</b><span>/ 100 · 权重 25%</span></div>
+          <div class="rbar"><i style="width:67%;background:#c9a227"></i></div>
+          <div class="rn">费比 13.28% 优秀，但 ROI 2.499 未过 3 分线、付费渗透 60.10% 远超 25–45% 区间——投放已经在替自然流干活。</div>
+        </div>
+      </div>
+
+      <div class="note"><b>综合得分 71.1 = 77.0×40% + 67.0×35% + 67.3×25%。</b>三项都在 55–80 的「预警」区间，没有一项跌进「短板」——这也是最危险的地方：<b>表面看三项都不差，但每一项的失分都集中在同一个方向，就是「留量」。</b></div>
+    </div>
+  </section>
+
+  <!-- ================= ❸ 一环 ================= -->
+  <section class="sec">
+    <div class="sec-h"><span class="n">❶</span><h2>一环 · 经营地盘 ⚠️ 增长不健康：规模一年翻倍，但客人只来一次</h2>
+      <span class="hint">判定：GMV 与拉新都在健康区间，失分集中在「留量」——复购 1.8%、老客 GMV −73.7% → 指向商品力 · 品牌力</span></div>
+    <div class="sec-b">
+      <p class="lead">一环问的是「这门生意的地基牢不牢」：<b>成交在涨，但涨的是不是健康的那部分？</b>天一的答案是「不是」。GMV 同比 +548.15%，看起来是爆发式增长；但同期<b>退款率从 17% 抬到 29.69%</b>、<b>老客 GMV 同比 −73.7%</b>、<b>新客客单价从 120.3 元缓降到 109.0 元</b>。<strong>规模翻倍的同时，质量在系统性下滑——这是「增长不健康」的定义。</strong></p>
+
+      <div class="cols">
+        <div>
+          <h4 style="font-size:14.5px;margin:0 0 8px;color:var(--rose)">规模与质量（对比本地同期 vs 对比期）</h4>
+          <div class="bars">
+            <div class="brow"><span class="bl">成交金额<br><span class="tsub">对比期 645 万</span></span><span class="bt"><i style="width:100%;background:#2f5d50"></i></span><span class="bv">4,183.3 万</span></div>
+            <div class="brow"><span class="bl">成交人数<br><span class="tsub">对比期 98,110 人</span></span><span class="bt"><i style="width:100%;background:#2f5d50"></i></span><span class="bv">471,354</span></div>
+            <div class="brow"><span class="bl">退款金额<br><span class="tsub">对比期 109.1 万</span></span><span class="bt"><i style="width:100%;background:#b0452c"></i></span><span class="bv">1,242.1 万</span></div>
+            <div class="brow"><span class="bl">退款率<br><span class="tsub">对比期 16.92%</span></span><span class="bt"><i style="width:74.2%;background:#b0452c"></i></span><span class="bv">29.69%</span></div>
+            <div class="brow"><span class="bl">净成交 GSV<br><span class="tsub">净留存 70.31%</span></span><span class="bt"><i style="width:70.3%;background:#a1741f"></i></span><span class="bv">2,941.2 万</span></div>
+          </div>
+        </div>
+        <div>
+          <h4 style="font-size:14.5px;margin:0 0 8px;color:var(--rose)">拉新与留存（11 月单月口径）</h4>
+          <div class="bars">
+            <div class="brow"><span class="bl">新客人数<br><span class="tsub">占成交人数 98.3%</span></span><span class="bt"><i style="width:100%;background:#8e2f56"></i></span><span class="bv">167,984</span></div>
+            <div class="brow"><span class="bl">老客人数<br><span class="tsub">占比 1.7%</span></span><span class="bt"><i style="width:1.7%;background:#2e4a6b"></i></span><span class="bv">2,844</span></div>
+            <div class="brow"><span class="bl">新客 GMV<br><span class="tsub">占比 98.5%</span></span><span class="bt"><i style="width:98.5%;background:#c2607f"></i></span><span class="bv">1,528.8 万</span></div>
+            <div class="brow"><span class="bl">老客 GMV<br><span class="tsub">占比 1.5%</span></span><span class="bt"><i style="width:1.5%;background:#2e4a6b"></i></span><span class="bv">23.0 万</span></div>
+            <div class="brow"><span class="bl">月复购率<br><span class="tsub">标杆 22.2%</span></span><span class="bt"><i style="width:8.1%;background:#b0452c"></i></span><span class="bv">1.8%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <h4 style="font-size:15px;margin:26px 0 6px;color:var(--rose)">▍数据表现 · 门店结构分化：同样的货盘，退款差出 27.6pp</h4>
+      <p class="lead">把 16 家店摊开看，<b>分化比品牌更大</b>：最大的一家店退款率 <span class="num">41.62%</span>，而退款最优的那家只有 <span class="num g">13.98%</span>——<b>两家都是纯自播大店（自播占比 90.1% vs 87.6%）</b>。<strong>同一个集团、同一套投放体系、同一种自播模式，退款率差出近 3 倍，说明退款不是「模式宿命」，是能在店内被管理的变量。</strong></p>
+
+      <div class="tw">
+        <table>
+          <thead><tr><th class="c">#</th><th>门店（匿名）</th><th class="r">成交金额</th><th class="r">占比</th><th class="r">退款率</th><th class="r">自播占比</th><th>角色标签</th></tr></thead>
+          <tbody>
+            <tr><td class="c">1</td><td class="tname">门店 A</td><td class="r">732.7 万</td><td class="r">17.51%</td><td class="r" style="color:#b0452c;font-weight:600">41.62%</td><td class="r">90.1%</td><td><b>最大店 · 退款最重</b>（改善空间最大）</td></tr>
+            <tr><td class="c">2</td><td class="tname">门店 B</td><td class="r">701.4 万</td><td class="r">16.77%</td><td class="r">35.31%</td><td class="r">15.9%</td><td>达播为主，退款中等</td></tr>
+            <tr><td class="c">3</td><td class="tname">门店 C</td><td class="r">697.0 万</td><td class="r">16.66%</td><td class="r">38.89%</td><td class="r">44.7%</td><td>自播 + 达播混合</td></tr>
+            <tr><td class="c">4</td><td class="tname">门店 D</td><td class="r">563.4 万</td><td class="r">13.47%</td><td class="r" style="color:#2f5d50;font-weight:600">13.98%</td><td class="r">87.6%</td><td><b>样板店 · 退款最优</b>（对标对象）</td></tr>
+            <tr><td class="c">5</td><td class="tname">门店 E</td><td class="r">333.6 万</td><td class="r">7.97%</td><td class="r" style="color:#2f5d50">17.09%</td><td class="r">92.6%</td><td>纯自播，退款健康</td></tr>
+            <tr><td class="c">6</td><td class="tname">门店 F</td><td class="r">285.8 万</td><td class="r">6.83%</td><td class="r">25.74%</td><td class="r">73.2%</td><td>结构均衡</td></tr>
+            <tr><td class="c">7</td><td class="tname">门店 G</td><td class="r">285.2 万</td><td class="r">6.82%</td><td class="r">28.75%</td><td class="r">57.0%</td><td>退款偏高</td></tr>
+            <tr><td class="c">8</td><td class="tname">门店 H</td><td class="r">169.8 万</td><td class="r">4.06%</td><td class="r">29.83%</td><td class="r">81.3%</td><td>—</td></tr>
+            <tr><td class="c">9</td><td class="tname">门店 I</td><td class="r">136.9 万</td><td class="r">3.27%</td><td class="r" style="color:#2f5d50">19.83%</td><td class="r">20.3%</td><td>达播为主但退款低（另一条路径）</td></tr>
+            <tr><td class="c">10</td><td class="tname">门店 J</td><td class="r">132.8 万</td><td class="r">3.17%</td><td class="r" style="color:#2f5d50">16.60%</td><td class="r">85.0%</td><td>—</td></tr>
+            <tr><td class="c">11</td><td class="tname">门店 K</td><td class="r">63.4 万</td><td class="r">1.52%</td><td class="r">25.63%</td><td class="r">76.3%</td><td>—</td></tr>
+            <tr><td class="c">12</td><td class="tname">门店 L</td><td class="r">61.8 万</td><td class="r">1.48%</td><td class="r" style="color:#2f5d50">11.85%</td><td class="r">55.9%</td><td>退款最低（但体量小）</td></tr>
+            <tr><td class="c">13</td><td class="tname">门店 M</td><td class="r">12.3 万</td><td class="r">0.29%</td><td class="r" style="color:#2f5d50">15.67%</td><td class="r">73.6%</td><td>—</td></tr>
+            <tr><td class="c">14</td><td class="tname">门店 N</td><td class="r">7.1 万</td><td class="r">0.17%</td><td class="r">22.53%</td><td class="r">0.0%</td><td>纯达播，可忽略</td></tr>
+            <tr><td class="c">15–16</td><td class="tname">门店 O / P</td><td class="r">0.1 万</td><td class="r">0.00%</td><td class="r">—</td><td class="r">0.0%</td><td>未起量</td></tr>
+          </tbody>
+          <tfoot><tr><td></td><td>16 家合计</td><td class="r">4,183.3 万</td><td class="r">100%</td><td class="r">29.69%</td><td class="r">82.86%</td><td>整体优于行业 39%</td></tr></tfoot>
+        </table>
+      </div>
+
+      <div class="note"><b>读法提示：</b>门店名已匿名化为 A–P，客户内部可自行对号。<b>这张表的价值不在「谁最差」，而在「差距是真实存在的」</b>：门店 D（13.98%）与门店 A（41.62%）同为纯自播大店，差距 27.6pp——<b>如果退款是模式宿命，这两家不可能差这么多。</b>所以后文商品力的解法不是「换模式」，而是「把门店 D 的做法复制到门店 A」，这是确定性最高的降退款路径。</div>
+
+      <h4 style="font-size:15px;margin:24px 0 6px;color:var(--rose)">一环核心指标卡（六项判读）</h4>
+      <div class="tw">
+        <table>
+          <thead><tr><th>指标</th><th class="r">天一实测</th><th class="r">健康线 / 标杆</th><th class="c">判定</th><th>为什么重要</th></tr></thead>
+          <tbody>
+            <tr><td class="tname">GMV 同比</td><td class="r">+548.15%</td><td class="r">≥15%</td><td class="c"><span class="badge b-g">健康</span></td><td>爆发式增长，规模不是问题</td></tr>
+            <tr><td class="tname">净成交留存</td><td class="r">70.31%</td><td class="r">≥80%</td><td class="c"><span class="badge b-y">预警</span></td><td>每 100 元成交有 29.7 元退回</td></tr>
+            <tr><td class="tname"><b>退款率</b></td><td class="r"><b>29.69%</b></td><td class="r">≤25%</td><td class="c"><span class="badge b-y">预警</span></td><td>优于标杆 39%，但内部撕裂 16.7pp</td></tr>
+            <tr><td class="tname">客单价</td><td class="r">88.75 元</td><td class="r">≥110</td><td class="c"><span class="badge b-r">短板</span></td><td>低价试用型结构，非成套购买</td></tr>
+            <tr><td class="tname"><b>月复购率</b></td><td class="r"><b>1.80%</b></td><td class="r">≥12%</td><td class="c"><span class="badge b-r">短板</span></td><td>仅用掉标杆 8% 的留存能力</td></tr>
+            <tr><td class="tname"><b>老客 GMV 变化</b></td><td class="r"><b>−73.70%</b></td><td class="r">≥+5%</td><td class="c"><span class="badge b-r">短板</span></td><td>全表唯一 0 分项</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4 style="font-size:15px;margin:26px 0 6px;color:var(--rose)">▍数据表现：漏斗每一层都超标杆，唯独曝光盘只有标杆的 6.6%</h4>
+      <p class="lead">这是整个诊断里最反直觉的一段。<b>天一的直播间效率不是「接近标杆」，是把标杆按在地上摩擦</b>：进房率 43.12%（标杆 32%）、商品曝光点击率 31.78%（标杆 5.3%，接近 6 倍）、点击成交率 27.62%（标杆 18%）、GPM 5,960 元（标杆 1,100 元，5.4 倍）。<strong>但它拿到的曝光只有标杆的 6.6%。</strong></p>
+
+      <div class="tw">
+        <table>
+          <thead><tr><th>直播间漏斗</th><th class="r">天一实测</th><th class="r">二级标杆</th><th class="r">本店 / 标杆</th><th>判读</th></tr></thead>
+          <tbody>
+            <tr><td class="tname">直播曝光人数</td><td class="r">794.1 万</td><td class="r">12,000 万</td><td class="r"><span class="gap m">6.6%</span></td><td><b>盘子只有标杆的十五分之一</b>，这是唯一真正的劣势</td></tr>
+            <tr><td class="tname">直播间进房人数</td><td class="r">342.4 万</td><td class="r">3,800 万</td><td class="r"><span class="gap m">9.0%</span></td><td>进房率扳回一城</td></tr>
+            <tr><td class="tname">进房率</td><td class="r">43.12%</td><td class="r">32%</td><td class="r"><span class="gap p">+11.1pp</span></td><td>封面/标题/开场留人能力强</td></tr>
+            <tr><td class="tname">商品曝光人数</td><td class="r">275.2 万</td><td class="r">2,900 万</td><td class="r"><span class="gap m">9.5%</span></td><td>—</td></tr>
+            <tr><td class="tname">商品点击人数</td><td class="r">87.4 万</td><td class="r">150 万</td><td class="r"><span class="gap p">58.3%</span></td><td><b>绝对人数已达标杆的 58%</b></td></tr>
+            <tr><td class="tname">商品曝光点击率</td><td class="r">31.78%</td><td class="r">5.3%</td><td class="r"><span class="gap p">6.0 倍</span></td><td>货品呈现与讲解极强</td></tr>
+            <tr><td class="tname">商品成交人数</td><td class="r">24.1 万</td><td class="r">27.0 万</td><td class="r"><span class="gap p">89.4%</span></td><td><b>成交人数几乎追平标杆</b></td></tr>
+            <tr><td class="tname">商品点击成交率</td><td class="r">27.62%</td><td class="r">18%</td><td class="r"><span class="gap p">+9.6pp</span></td><td>逼单/价格/信任度到位</td></tr>
+            <tr><td class="tname">平均观看时长</td><td class="r">2.48 分钟</td><td class="r">1.5 分钟</td><td class="r"><span class="gap p">1.7 倍</span></td><td>内容留人达标</td></tr>
+            <tr><td class="tname">千人看播成交 GPM</td><td class="r">5,960 元</td><td class="r">1,100 元</td><td class="r"><span class="gap p">5.4 倍</span></td><td><b>单流量变现效率是标杆 5.4 倍</b></td></tr>
+            <tr><td class="tname">直播场次 / 总时长</td><td class="r">299 场 / 4,851h</td><td class="r">700 场 / 8,300h</td><td class="r"><span class="gap z">42.7% / 58.4%</span></td><td>开播密度不足</td></tr>
+            <tr><td class="tname">花费</td><td class="r">555.8 万</td><td class="r">970 万</td><td class="r"><span class="gap z">57.3%</span></td><td>预算也没花满</td></tr>
+            <tr><td class="tname">广告 ROI</td><td class="r">2.499</td><td class="r">3.0</td><td class="r"><span class="gap m">−0.50</span></td><td>唯一低于标杆的效率指标</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="lead" style="margin-top:22px"><b>结论一：瓶颈不在转化，在流量采购。</b>按标杆的 GPM 反推，天一若要追上标杆 3,800 万进房人数，需要约 11 倍的进房量——这显然不现实。<strong>但反过来算：天一每 1,000 个看播能产出 5,960 元。如果曝光从 794 万翻到 1,600 万、进房率不变（43.12%），进房人数新增约 348 万，按 GPM 5,960 元计可多产出约 2,070 万 GMV，且不需要改善任何转化环节。</strong>这是最确定的增长空间。</p>
+
+      <p class="lead"><b>结论二：预算和场次都没花满，是主动选择还是能力限制？</b>花费只用了标杆的 57.3%，场次只有 42.7%。结合消耗同比 +2,398% 看，天一是在「从零快速加投」的过程中，<b>不是没钱投，是投放能力（账户、素材、承接）跟不上</b>。这一点在「四力 · ④投放力」里会展开。</p>
+
+      <h4 style="font-size:15px;margin:26px 0 6px;color:var(--rose)">场内效率分化：75.7% 的直播 GMV 来自一个账号</h4>
+      <p class="lead">按「所属视频号」聚合 299 场直播，<b>南极人轻奢保暖一个账号做了 1,545.6 万（75.74%），GPM 8,482 元</b>；南极人保暖衣开了 112 场（场次最多）却只做 308.6 万，GPM 2,396 元——<strong>是前者的 28%</strong>。</p>
+
+      <div class="tw">
+        <table>
+          <thead><tr><th>所属视频号</th><th class="r">场次</th><th class="r">GMV</th><th class="r">占比</th><th class="r">场均 GMV</th><th class="r">场均时长</th><th class="r">进房率</th><th class="r">GPM</th><th class="r">场均涨粉</th></tr></thead>
+          <tbody>
+            <tr><td class="tname">南极人轻奢保暖</td><td class="r">74</td><td class="r">1,545.6 万</td><td class="r">75.74%</td><td class="r" style="color:#2f5d50;font-weight:600">20.9 万</td><td class="r">16.2h</td><td class="r">49.3%</td><td class="r" style="color:#2f5d50;font-weight:600">8,482</td><td class="r">542.9</td></tr>
+            <tr><td class="tname">南极人保暖衣</td><td class="r">112</td><td class="r">308.6 万</td><td class="r">15.12%</td><td class="r" style="color:#b0452c">2.8 万</td><td class="r">19.8h</td><td class="r">38.6%</td><td class="r" style="color:#b0452c">2,396</td><td class="r">138.8</td></tr>
+            <tr><td class="tname">草本初色甄选内裤</td><td class="r">55</td><td class="r">105.5 万</td><td class="r">5.17%</td><td class="r">1.9 万</td><td class="r">12.8h</td><td class="r">29.9%</td><td class="r">7,121</td><td class="r">45.3</td></tr>
+            <tr><td class="tname">南极人肌底衣</td><td class="r">15</td><td class="r">40.9 万</td><td class="r">2.01%</td><td class="r">2.7 万</td><td class="r">13.9h</td><td class="r">39.8%</td><td class="r">5,232</td><td class="r">96.9</td></tr>
+            <tr><td class="tname">草本初色塑身保暖</td><td class="r">29</td><td class="r">33.5 万</td><td class="r">1.64%</td><td class="r">1.2 万</td><td class="r">11.7h</td><td class="r">38.4%</td><td class="r">5,943</td><td class="r">47.3</td></tr>
+            <tr><td class="tname">秒缇简绘内衣店</td><td class="r">14</td><td class="r">6.6 万</td><td class="r">0.32%</td><td class="r">0.5 万</td><td class="r">12.8h</td><td class="r">46.3%</td><td class="r">2,102</td><td class="r">35.2</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note"><b>两个被浪费的信号：</b><br>
+      ① <b>南极人保暖衣开了 112 场，是轻奢保暖的 1.5 倍，GMV 却只有它的 20%</b>。场均时长 19.8 小时（比平均长），说明在「熬时长」而不是「提效率」。<br>
+      ② <b>单场 GMV 极度集中：TOP 10 场（占场次 3.3%）做了 471 万，占 23.1%；后 50% 的场次（149 场）合计只有 75 万，占 3.68%。</b>有 15 场零成交。长尾场次的边际价值接近零，但仍在消耗主播与场控工时。</div>
+
+      <h4 style="font-size:15px;margin:26px 0 6px;color:var(--rose)">▍诊断归因：不是「复购低」，是「没有复购通道」</h4>
+      <p class="lead">一环的失分只有两个来源，而且必须一起看：<b>复购率 1.8%（得分 10.1）与老客 GMV −73.7%（得分 0.0）</b>。这两个数字单独看都像「运营没做好」，但在天一的结构里，它们其实是同一个事实的两面。</p>
+
+      <div class="cols">
+        <div>
+          <h4 style="font-size:14.5px;margin:0 0 8px;color:var(--rose)">新客：量足、价低、复购为零</h4>
+          <div class="bars">
+            <div class="brow"><span class="bl">月复购率<br><span class="tsub">标杆 22.2%</span></span><span class="bt"><i style="width:8.1%;background:#b0452c"></i></span><span class="bv">1.8%</span></div>
+            <div class="brow"><span class="bl">首单客单价<br><span class="tsub">标杆 676.7 元</span></span><span class="bt"><i style="width:12.1%;background:#b0452c"></i></span><span class="bv">82.2 元</span></div>
+            <div class="brow"><span class="bl">复购客单价<br><span class="tsub">标杆 1,148.6 元</span></span><span class="bt"><i style="width:6.2%;background:#b0452c"></i></span><span class="bv">71.4 元</span></div>
+            <div class="brow"><span class="bl">复购间隔<br><span class="tsub">标杆 18.6 天（越短越好）</span></span><span class="bt"><i style="width:84.5%;background:#a1741f"></i></span><span class="bv">22.0 天</span></div>
+            <div class="brow"><span class="bl">广告渗透率<br><span class="tsub">新客中来自广告的比例</span></span><span class="bt"><i style="width:65.3%;background:#8e2f56"></i></span><span class="bv">65.3%</span></div>
+          </div>
+        </div>
+        <div>
+          <h4 style="font-size:14.5px;margin:0 0 8px;color:var(--rose)">五个月的老客盘子（单位：万元）</h4>
+          <div class="bars">
+            <div class="brow"><span class="bl">7 月老客 GMV</span><span class="bt"><i style="width:20.4%;background:#2e4a6b"></i></span><span class="bv">4.7 万</span></div>
+            <div class="brow"><span class="bl">8 月老客 GMV</span><span class="bt"><i style="width:62.6%;background:#2e4a6b"></i></span><span class="bv">14.4 万</span></div>
+            <div class="brow"><span class="bl">9 月老客 GMV</span><span class="bt"><i style="width:49.6%;background:#2e4a6b"></i></span><span class="bv">11.4 万</span></div>
+            <div class="brow"><span class="bl">10 月老客 GMV</span><span class="bt"><i style="width:57.4%;background:#2e4a6b"></i></span><span class="bv">13.2 万</span></div>
+            <div class="brow"><span class="bl">11 月老客 GMV<br><span class="tsub">同月新客 1,528.8 万</span></span><span class="bt"><i style="width:100%;background:#8e2f56"></i></span><span class="bv">23.0 万</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note" style="margin-top:18px"><b>这三组数字必须一起看才有意义：</b><br>
+      ① <b>首单客单价 82.2 元 vs 标杆 676.7 元</b>——天一的门店是「低价试用入口」，标杆店铺是「成套购买」。<br>
+      ② <b>复购客单价 71.4 元 vs 首单 82.2 元</b>——<b>复购客人买得比首次还便宜</b>，说明复购发生在低价内裤/拉拉裤上，而不是回到高价款。<br>
+      ③ <b>复购间隔 22 天，比标杆长 3.4 天</b>——不是「内衣换购周期没到」，因为内衣周期是 3–6 个月，22 天已经是很短的窗口，<b>说明天一确实有少量客人快速复购，但基数太小</b>。</div>
+
+      <h4 style="font-size:15px;margin:26px 0 6px;color:var(--rose)">▍新老客结构：新客看「量与价」，老客看「频与值」</h4>
+      <p class="lead">新老客必须分开算，因为两者的驱动因子完全不同：<b>新客看量（人数环比）、看价（客单价、拉新渗透率）；老客看频（月复购率 vs 标杆）、看值（复购间隔、复购客单价）。</b>把两组数混在一起，只能得出「客单价低」这种无法行动的结论。</p>
+
+      <div class="tw">
+        <table>
+          <thead><tr><th>维度</th><th class="r">天一实测</th><th class="r">标杆 / 对比</th><th class="c">判定</th><th>驱动因子与含义</th></tr></thead>
+          <tbody>
+            <tr><td class="tname">新客人数（11 月）</td><td class="r">167,984</td><td class="r">对比期全期 98,110</td><td class="c"><span class="badge b-g">量足</span></td><td><b>量</b>：拉新规模是长板，不是短板</td></tr>
+            <tr><td class="tname">新客客单价（首单）</td><td class="r" style="color:#b0452c;font-weight:600">82.2 元</td><td class="r">676.7 元</td><td class="c"><span class="badge b-r">价低</span></td><td><b>价</b>：单件试用型，标杆是成套购买</td></tr>
+            <tr><td class="tname">广告拉新渗透率</td><td class="r" style="color:#b0452c;font-weight:600">65.3%</td><td class="r">—</td><td class="c"><span class="badge b-r">依赖</span></td><td><b>渠道</b>：三分之二新客靠付费，自然拉新弱</td></tr>
+            <tr><td class="tname">老客月复购率</td><td class="r" style="color:#b0452c;font-weight:600">1.8%</td><td class="r">22.2%</td><td class="c"><span class="badge b-r">频低</span></td><td><b>频</b>：仅用掉标杆 8% 的留存能力</td></tr>
+            <tr><td class="tname">复购间隔</td><td class="r">22.0 天</td><td class="r">18.6 天</td><td class="c"><span class="badge b-y">略长</span></td><td><b>频</b>：窗口不算长，不是「周期没到」</td></tr>
+            <tr><td class="tname">复购客单价</td><td class="r" style="color:#b0452c;font-weight:600">71.4 元</td><td class="r">1,148.6 元</td><td class="c"><span class="badge b-r">值低</span></td><td><b>值</b>：复购买得比首单还便宜，越买越轻</td></tr>
+            <tr><td class="tname">新客复购率</td><td class="r" style="color:#2f5d50;font-weight:600">7.3%</td><td class="r">5.5%</td><td class="c"><span class="badge b-g">质量优</span></td><td><b>质</b>：愿回来的质量不差，是基数太薄</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note"><b>这张表推翻了一个常见误判：</b>很多人看到复购 1.8% 就说「客户不回头」，但<b>新客复购率 7.3% 其实高于行业 5.5%</b>——<b>愿回来的人是有的，问题是没有足够多的人被给到「第二次的理由」，也没有任何机制在对的时点提醒他们。</b>所以品牌力的解法不是「提高客户满意度」，而是「建触达机制 + 补复购货盘」，这两件事都不依赖客户意愿，只依赖运营动作。</div>
+
+      <h4 style="font-size:15px;margin:26px 0 6px;color:var(--rose)">▍单客盈亏平衡点：每拉一个新客，净利只剩十几到二十几元</h4>
+      <p class="lead">把 CAC 与单客毛利放在一起算，就知道<b>为什么「拉新很猛」不等于「生意健康」</b>。这不是利润结构假设，是一次纯算术：</p>
+
+      <div class="tw">
+        <table>
+          <thead><tr><th>测算步骤</th><th class="r">数值</th><th>算法 / 依据</th></tr></thead>
+          <tbody>
+            <tr><td class="tname">全期广告花费</td><td class="r">555.8 万</td><td>腾讯广告消耗合计</td></tr>
+            <tr><td class="tname">全期累计新客</td><td class="r">42.4 万人</td><td>5 个月新客累计</td></tr>
+            <tr><td class="tname"><b>CAC（乐观口径）</b></td><td class="r" style="font-weight:600">13.1 元/人</td><td>555.8 万 ÷ 42.4 万（分母含自然新客，偏低估）</td></tr>
+            <tr><td class="tname"><b>CAC（广告口径）</b></td><td class="r" style="font-weight:600">≈ 20 元/人</td><td>按 11 月广告渗透 65.3% 折算纯广告新客</td></tr>
+            <tr><td class="tname">新客客单价 → 退款后实收</td><td class="r">91 元 → 64 元</td><td>新客客单 91 元，按全店退款率 29.69% 折算</td></tr>
+            <tr><td class="tname">单客毛利（毛利率 55%）</td><td class="r">≈ 35 元</td><td>64 元 × 55%（<b>行业常见值估算，非客户财务数据</b>）</td></tr>
+            <tr><td class="tname"><b>扣掉获客成本后</b></td><td class="r" style="color:#b0452c;font-weight:600">15–22 元</td><td>35 元 − CAC（13.1 至 20 元）</td></tr>
+            <tr><td class="tname">同一新客的第二次贡献</td><td class="r" style="color:#b0452c;font-weight:600">≈ 0</td><td>月复购 1.8%，即 98.2% 的新客不再产生收入</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ask"><b>待客户补充（这一行直接决定结论强度）：</b>上表的毛利率 55% 是行业常见值估算。<b>若客户能提供真实毛利率，请补充</b>——毛利率每差 10pp，单客净利会差约 6 元，也就是「还剩 15–22 元」这个结论会随之上下浮动。在拿到真实毛利前，本节结论只用于说明量级，不作为定价或投放决策依据。</div>
+
+      <div class="note" style="margin-top:14px"><b>算术说完，结论只有一句：</b>每拉一个新客净赚十几到二十几元，<b>而且只赚这一次</b>；标杆的模型是把首单利润通过复购放大数倍。天一的现实是「首单赚一点、然后基本不再见」。<b>这就是为什么 +548% 的增长看起来很猛，但收入结构高度依赖持续买新客</b>——一旦流量成本回升或预算收缩，GMV 会立刻掉下来，因为没有存量托底。</div>
+
+      <h4 style="font-size:15px;margin:26px 0 6px;color:var(--rose)">分月看：复购率从来没动过</h4>
+      <div class="tw">
+        <table>
+          <thead><tr><th>月份</th><th class="r">成交金额</th><th class="r">退款率</th><th class="r">新客占比</th><th class="r">广告渗透</th><th class="r">月复购</th><th class="r">老客 GMV</th><th class="r">非广告成交占比</th></tr></thead>
+          <tbody>
+            <tr><td>7 月</td><td class="r">365.7 万</td><td class="r">14.86%</td><td class="r">98.8%</td><td class="r">80.0%</td><td class="r">2.9%</td><td class="r">4.7 万</td><td class="r">39.8%</td></tr>
+            <tr><td>8 月</td><td class="r">579.9 万</td><td class="r">22.24%</td><td class="r">97.3%</td><td class="r">60.9%</td><td class="r">1.2%</td><td class="r">14.4 万</td><td class="r">39.1%</td></tr>
+            <tr><td>9 月</td><td class="r">294.4 万</td><td class="r">24.01%</td><td class="r">96.1%</td><td class="r">47.6%</td><td class="r">2.4%</td><td class="r">11.4 万</td><td class="r">51.4%</td></tr>
+            <tr><td>10 月</td><td class="r">989.1 万</td><td class="r">36.42%</td><td class="r">98.7%</td><td class="r">59.0%</td><td class="r">1.8%</td><td class="r">13.2 万</td><td class="r">41.1%</td></tr>
+            <tr><td>11 月</td><td class="r" style="font-weight:600">1,551.8 万</td><td class="r">35.55%</td><td class="r">98.5%</td><td class="r">65.3%</td><td class="r">1.8%</td><td class="r">23.0 万</td><td class="r">33.7%</td></tr>
+            <tr><td>12 月<span class="tsub">至 12/12</span></td><td class="r">402.3 万</td><td class="r">18.93%</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="lead" style="margin-top:20px"><b>这张表最刺眼的地方：</b>11 月 GMV 是 9 月的 <b>5.3 倍</b>，退款率从 24.01% 涨到 35.55%，而<b>复购率从 2.4% 掉到 1.8%</b>。<strong>规模越大，留存越差——这是典型的「冲量摊薄质量」。</strong>同时非广告成交占比从 51.4% 掉到 33.7%，说明大促月份更依赖付费。</p>
+
+      <div class="note"><b>一处必须说明的口径差异：</b>新老客模块里「11 月全部渠道成交 1,551.8 万 / 新客人数 167,984 / 新客单价 91 元」，与整体成交模块的「11 月 1,551.8 万 / 成交人数 170,831 / 客单价 90.8 元」完全对得上（170,831 × 90.8 ≈ 1,551 万）。<b>所以 91 元是全店成交客单价，82.2 元是「首单客单价」</b>两个不同指标——说明<b>少量老客的客单价高于新客，把整体从 82.2 拉到 91</b>。结论不是「复购客买贵」，而是<b>老客确实更有价值，只是人数太少（1.7%）</b>。</div>
+
+
+
+      <div class="note"><b>为什么 12 月退款率骤降到 18.93%？</b>两个原因叠加：一是 12 月只有 12 天数据，退款有 7–15 天滞后，尚未反映完；二是 12 月 GMV 仅 402.3 万（11 月的 26%），大促后的高退款品（199 元骑行服/肌底衣）占比下降。<b>不能据此判断退款问题已解决。</b></div>
+
+      <h4 style="font-size:15px;margin:26px 0 6px;color:var(--rose)">▍解法打法：一环要修的是「第二次见面的理由」</h4>
+      <div class="act" style="margin-top:8px">
+        <div class="ah"><span class="an">一环</span><span class="at">把「一次性成交」改造成「可复用的客户资产」</span><span class="ab"><span class="badge b-r">P0</span><span class="badge b-b">30–60 天</span></span></div>
+        <div class="ac">
+          <ul>
+            <li><b>用 70–100 元档做承接款：</b>该档 GMV 占 24.65%、退款仅 14.86%、实收率 85.1%，是全店最健康的生意，且<b>复购客单价 71.4 元恰好落在这个带</b>——说明复购客人本来就在买这个价位，只是量太小。在 199 元款包裹里放「内裤/拉拉裤 2 件装」复购券，把一次性高价客转成低价复购客。</li>
+            <li><b>私域承接：</b>私域流量 GPM 11,267 元，是公域自然（1,899 元）的 5.9 倍，全店最高；但只占进房人数 0.71%、GMV 1.45%。把 16 家店成交用户统一沉淀到一个池子，只推「新品内测」与「尺码/穿搭答疑」，不推硬广。</li>
+            <li><b>老客专享场：</b>直播间设「老客专享」链接，用 70–100 元档承接。每提升 1pp 复购率，按 47 万成交人基数约多 4,700 人复购，按 71.4 元客单约 <b>33 万/月</b>。</li>
+          </ul>
+          <p><b>验证指标：</b>月复购率 1.8% → 3.5%；70–100 元档 GMV 占比 24.65% → 30%；私域 GMV 占比 1.45% → 2.5%。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ❹ 二环 ================= -->
+  <section class="sec">
+    <div class="sec-h"><span class="n">❷</span><h2>二环 · 经营触点 ⚠️ 结构切换期：直播独大，货架与私域双缺位</h2>
+      <span class="hint">判定：直播独大 75.84%，货架 1.32% 与私域 1.45% 双缺位；达播放大但质量恶化 → 指向内容力 · 商品力</span></div>
+    <div class="sec-b">
+      <p class="lead">二环问的是「人货场接不接得住」：<b>流量进来之后，有没有不同场景可以承接？</b>天一 75.84% 的成交来自直播间，10.34% 来自短视频（标杆 4.8%，超额），12.51% 来自「其他场景」，<b>货架只有 1.32%</b>。<strong>这个结构在直播电商里算健康，但放到「全域经营」的框架下就露馅了：除了直播，没有任何一个渠道能独立撑起成交。</strong></p>
+
+      <div class="cols3">
+        <div>
+          <h4 style="font-size:14px;margin:0 0 8px;color:var(--rose)">场景结构</h4>
+          <div class="bars">
+            <div class="brow"><span class="bl">直播间<br><span class="tsub">标杆 83%</span></span><span class="bt"><i style="width:75.8%;background:#8e2f56"></i></span><span class="bv">75.8%</span></div>
+            <div class="brow"><span class="bl">其他场景<br><span class="tsub">标杆 11%</span></span><span class="bt"><i style="width:12.5%;background:#a1741f"></i></span><span class="bv">12.5%</span></div>
+            <div class="brow"><span class="bl">短视频<br><span class="tsub">标杆 4.8%</span></span><span class="bt"><i style="width:10.3%;background:#2f5d50"></i></span><span class="bv">10.3%</span></div>
+            <div class="brow"><span class="bl">橱窗/主页<br><span class="tsub">标杆 0.96%</span></span><span class="bt"><i style="width:1.3%;background:#2e4a6b"></i></span><span class="bv">1.3%</span></div>
+          </div>
+        </div>
+        <div>
+          <h4 style="font-size:14px;margin:0 0 8px;color:var(--rose)">流量四象限（占直播 GMV）</h4>
+          <div class="bars">
+            <div class="brow"><span class="bl">广告投流<br><span class="tsub">标杆 51%</span></span><span class="bt"><i style="width:55.1%;background:#8e2f56"></i></span><span class="bv">55.1%</span></div>
+            <div class="brow"><span class="bl">直播加热<br><span class="tsub">标杆 31%</span></span><span class="bt"><i style="width:30.6%;background:#c2607f"></i></span><span class="bv">30.6%</span></div>
+            <div class="brow"><span class="bl">公域自然<br><span class="tsub">标杆 17%</span></span><span class="bt"><i style="width:12.9%;background:#b0452c"></i></span><span class="bv">12.9%</span></div>
+            <div class="brow"><span class="bl">私域<br><span class="tsub">标杆 1.3%</span></span><span class="bt"><i style="width:1.5%;background:#2e4a6b"></i></span><span class="bv">1.5%</span></div>
+          </div>
+        </div>
+        <div>
+          <h4 style="font-size:14px;margin:0 0 8px;color:var(--rose)">各流量 GPM 对比（元/千人）</h4>
+          <div class="bars">
+            <div class="brow"><span class="bl">私域</span><span class="bt"><i style="width:100%;background:#2e4a6b"></i></span><span class="bv">11,267</span></div>
+            <div class="brow"><span class="bl">广告投流</span><span class="bt"><i style="width:84.6%;background:#8e2f56"></i></span><span class="bv">9,534</span></div>
+            <div class="brow"><span class="bl">直播加热</span><span class="bt"><i style="width:49.7%;background:#c2607f"></i></span><span class="bv">5,600</span></div>
+            <div class="brow"><span class="bl">公域自然</span><span class="bt"><i style="width:16.9%;background:#a1741f"></i></span><span class="bv">1,899</span></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="lead" style="margin-top:22px"><b>右边那张图是全篇最容易被忽略的金矿：私域的 GPM 是 11,267 元，是公域自然流（1,899 元）的 5.9 倍，是广告流（9,534 元）的 1.18 倍。</b>但私域流量只占进房人数的 <b>0.71%</b>（26,095 人），贡献 GMV 1.45%。<strong>这是全店单位流量效率最高的池子，却是最小的池子。</strong></p>
+
+      <p class="lead">再看公域自然流：<b>进房人数 136.8 万（占 37.3%，最大的一块流量），GPM 只有 1,899 元</b>——不到广告流的五分之一。这说明<b>自然流标签不准、人群不匹配</b>：来了很多人，但不是买 199 元塑形衣的人。结合「公域自然 GMV 占比 12.85% vs 标杆 17%」，可以推断天一的账号<b>还没建立起稳定的自然流承接能力</b>，主要靠付费把流量硬推进来。</p>
+
+      <h4 style="font-size:15px;margin:26px 0 6px;color:var(--rose)">▍数据表现：触点结构与承接效率</h4>
+      <div class="tw">
+        <table>
+          <thead><tr><th>触点</th><th class="r">诊断期 GMV</th><th class="r">占比</th><th class="r">退款率</th><th class="r">健康区间</th><th class="c">判定</th><th>角色</th></tr></thead>
+          <tbody>
+            <tr><td class="tname">直播间 · 自播</td><td class="r">2,628.9 万</td><td class="r">62.84%</td><td class="r">—</td><td class="r">45–70%</td><td class="c"><span class="badge b-y">偏高</span></td><td>✅ 效率与质量的长板，ROI 2.499</td></tr>
+            <tr><td class="tname">直播间 · 达播</td><td class="r">543.6 万</td><td class="r">12.99%</td><td class="r" style="color:#b0452c;font-weight:600">33.10%</td><td class="r">≤25%</td><td class="c"><span class="badge b-r">质量恶化</span></td><td>⚠️ 放大量以质量为代价</td></tr>
+            <tr><td class="tname">短视频</td><td class="r">432.8 万</td><td class="r">10.34%</td><td class="r" style="color:#2f5d50;font-weight:600">最低</td><td class="r">5–20%</td><td class="c"><span class="badge b-g">超额</span></td><td>⚠️ 全场景退款率最低，但供给缺位</td></tr>
+            <tr><td class="tname">商品卡 / 货架</td><td class="r">55.4 万</td><td class="r" style="color:#b0452c;font-weight:600">1.32%</td><td class="r">—</td><td class="r">10–25%</td><td class="c"><span class="badge b-r">短板</span></td><td>16 家店的货架加起来不如一场直播</td></tr>
+            <tr><td class="tname">私域</td><td class="r">—</td><td class="r" style="color:#b0452c;font-weight:600">1.45%</td><td class="r">—</td><td class="r">≥5%</td><td class="c"><span class="badge b-r">短板</span></td><td>GPM 全店最高，却是最小的池子</td></tr>
+          </tbody>
+          <tfoot><tr><td>合计</td><td class="r">4,183.3 万</td><td class="r">100%</td><td class="r">29.69%</td><td class="r">—</td><td class="c">—</td><td>直播 75.84% 独大</td></tr></tfoot>
+        </table>
+      </div>
+
+      <div class="note"><b>一个容易被误读的数字：</b>广告流量 GPM 9,534 元看起来比自然流高 5 倍，<b>但这不代表广告「更划算」</b>——广告要花钱买（花费 555.8 万），自然流免费。算净效率：广告 GPM 9,534 元减去获客成本，自然流 GPM 1,899 元但零成本。<b>真正该做的是把自然流的 GPM 从 1,899 拉到 3,000+，而不是继续加投。</b></div>
+
+      <h4 style="font-size:15px;margin:26px 0 6px;color:var(--rose)">▍诊断归因：达播是用质量换规模，货架与私域是纯粹没做</h4>
+      <p class="lead">二环的失分可以拆成两种完全不同的性质：<b>达播是「做了但做坏了」（退款率 33.10% vs 自播 13.87%，双 11 全周期达播侧冲到 20.8%）；货架与私域是「根本没做」（1.32% / 1.45%）。</b>前者需要治理，后者只需要启动——后者的确定性远高于前者。</p>
+
+      <div class="tw">
+        <table>
+          <thead><tr><th>触点问题</th><th class="r">实测</th><th class="r">对标 / 健康线</th><th class="r">得分</th><th>性质判断</th></tr></thead>
+          <tbody>
+            <tr><td class="tname">货架 GMV 占比</td><td class="r">1.32%</td><td class="r">10–25%</td><td class="r" style="color:#b0452c">45.3</td><td><b>纯缺位</b>，机会成本最确定</td></tr>
+            <tr><td class="tname">小店 CVR</td><td class="r">2.82%</td><td class="r">≥6%</td><td class="r" style="color:#b0452c">31.7</td><td>承接漏斗有问题，非采买问题</td></tr>
+            <tr><td class="tname">自播 ROI</td><td class="r">2.499</td><td class="r">≥4</td><td class="r" style="color:#b0452c">45.0</td><td>被直播间外成交低估（全店口径 7.53 元）</td></tr>
+            <tr><td class="tname">自播占直播 GMV</td><td class="r">82.86%</td><td class="r">45–70%</td><td class="r" style="color:#b0452c">49.1</td><td>过度依赖自播，达播仅 17.14%</td></tr>
+            <tr><td class="tname">私域 GMV 占比</td><td class="r">1.45%</td><td class="r">≥5%</td><td class="r" style="color:#b0452c">32.6</td><td><b>纯缺位</b>，但 GPM 全店最高</td></tr>
+            <tr><td class="tname">直播 GMV 占比</td><td class="r">75.84%</td><td class="r">60–80%</td><td class="r" style="color:#2f5d50">94.2</td><td>健康，无需调整</td></tr>
+            <tr><td class="tname">短视频 GMV 占比</td><td class="r">10.34%</td><td class="r">5–20%</td><td class="r" style="color:#2f5d50">97.1</td><td>超额，可继续放大</td></tr>
+            <tr><td class="tname">达播 GMV 占比</td><td class="r">17.14%</td><td class="r">≤25%</td><td class="r" style="color:#2f5d50">96.8</td><td>占比健康，但质量需治理</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="act" style="margin-top:20px">
+        <div class="ah"><span class="an">二环</span><span class="at">补齐两个承接位，同时给达播设质量门槛</span><span class="ab"><span class="badge b-r">P0</span><span class="badge b-b">60–90 天</span></span></div>
+        <div class="ac">
+          <ul>
+            <li><b>货架补齐：</b>货架健康区间 10–25%，天一 1.32%。16 家店的小店主页、商品卡、搜索关键词全部重做（当前「店铺主页及达人橱窗」仅 55.2 万）；把退款率最低的 70–100 元档放到货架主推位。按 11 月 1,551.8 万计，货架做到 10% 约等于每月多 155 万，且边际成本接近零。</li>
+            <li><b>私域启动：</b>26,095 人（占进房 0.71%）统一沉淀，目标提到 8 万（占 2.2%，标杆 1.3%），按 GPM 11,267 元计可多贡献约 60 万 GMV、约 30 万净收入（私域无获客成本）。</li>
+            <li><b>达播准入分层：</b>退款率 &gt;20% 的达人设准入门槛（对标自播 13.87%），超线降档或停投；把达播从「追求 GMV 规模」改为「追求 GMV × 净留存」。</li>
+          </ul>
+          <p><b>验证指标：</b>货架 GMV 占比 1.32% → 6%；小店 CVR 2.82% → 4.5%；私域 GMV 占比 1.45% → 2.5%；达播退款率 33.10% → 25% 以内。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ❺ 三环 ================= -->
+  <section class="sec">
+    <div class="sec-h"><span class="n">❸</span><h2>三环 · 商流放大 ✅ 效率健康、加投有空间，约束在转化质量而非预算</h2>
+      <span class="hint">判定：全域费比远优于红线，加投有空间 → 指向投放力（结构优化）</span></div>
+    <div class="sec-b">
+      <p class="lead">三环问的是「付费杠杆还有多少空间」。<b>答案是：空间很大，而且不用抢。</b>整体付费投入 555.8 万撬动广告成交 2,513.2 万（占全店 60.08%），<b>费比 13.28%，距 20% 健康线还有近 1/3 空间，距 33% 红线有近一倍空间</b>。<strong>加投不是约束——约束在「投出去的人接不住」：小店 CVR 2.82%（行业中位 4–9%），广告 ROI 2.499（标杆 3.0）。</strong></p>
+
+      <div class="tw">
+        <table>
+          <thead><tr><th>付费盘</th><th class="r">花费 / 消耗</th><th class="r">成交</th><th class="r">效率</th><th>判读</th></tr></thead>
+          <tbody>
+            <tr><td class="tname">腾讯广告投流</td><td class="r">555.8 万</td><td class="r">2,513.2 万</td><td class="r">ROI 2.499</td><td>占全店成交 60.08%，标杆 13.0%</td></tr>
+            <tr><td class="tname">全域费比</td><td class="r">13.28%</td><td class="r">—</td><td class="r" style="color:#2f5d50;font-weight:600">优于 20% 线</td><td>距 33% 红线有近一倍空间</td></tr>
+            <tr><td class="tname">非广告成交</td><td class="r">—</td><td class="r">1,670.0 万</td><td class="r">占 39.92%</td><td>标杆 87.1%——自然流几乎没贡献</td></tr>
+            <tr><td class="tname">付费渗透率</td><td class="r">—</td><td class="r">—</td><td class="r" style="color:#b0452c;font-weight:600">60.10%</td><td>健康区间 25–45%，投放已在替自然流干活</td></tr>
+            <tr><td class="tname">消耗同比</td><td class="r">+2,398.29%</td><td class="r">—</td><td class="r">ROI 同比 +6.5%</td><td><b>投入涨 24 倍、效率只涨 6.5%</b></td></tr>
+            <tr><td class="tname">月广告消耗</td><td class="r">102.9 万</td><td class="r">—</td><td class="r">—</td><td>对比期约 22 万/月</td></tr>
+            <tr><td class="tname">CAC（全期新客）</td><td class="r">13.12 元/人</td><td class="r">423,511 人</td><td class="r" style="color:#2f5d50;font-weight:600">健康线 ≤80</td><td>广告新客口径约 20 元/人</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note"><b>三环的核心矛盾：</b>费比 13.28% 说明「钱没花超」，CAC 13.12 元说明「人也买得不贵」，但广告 ROI 2.499 未过 3 分线、付费渗透 60.10% 超标——<b>这组数字组合起来只有一个解释：买来的人只成交一次，没有第二次，所以单客生命周期价值撑不起 ROI</b>。这与一环的复购 1.8% 是同一个问题的两个侧面。</div>
+
+      <h4 style="font-size:15px;margin:26px 0 6px;color:var(--rose)">▍诊断归因：不是投放不划算，是投放买来的人没沉淀</h4>
+      <p class="lead">把 555.8 万花费摊开看，<b>每 1 元广告换来 4.52 元全店 GMV（2,513.2 ÷ 555.8），但如果只算直播间内归因，只有 2.499 元</b>。差额来自 2,142.6 万成交发生在直播间外（短视频、货架、其他场景），这些并未计入 ROI 分子。<strong>所以「广告 ROI 2.499」是被低估的，实际投放效率并不差——差的是把这些人变成老客的能力。</strong></p>
+
+      <div class="act" style="margin-top:8px">
+        <div class="ah"><span class="an">三环</span><span class="at">把「加预算」改成「提效率」，先补能看见的数据</span><span class="ab"><span class="badge b-y">P1</span><span class="badge b-b">90 天+</span></span></div>
+        <div class="ac">
+          <ul>
+            <li><b>补齐广告侧缺失数据：</b>CTR、起量率、Top10 素材集中度、周产素材条数（当前全部未采集）——先能看见才能优化。这是 19 项未采集指标里最影响判断的一组。</li>
+            <li><b>把付费渗透率从 60.10% 往 45% 压：</b>不是砍预算，是<b>用自然流和私域把分母做大</b>，让同样的广告费占比降下来。</li>
+            <li><b>广告 ROI 目标 2.499 → 3.0：</b>路径是「高退款款不投、低价健康款加投」——把 160–200 元档的预算部分挪到 70–100 元档（后者每百元实收 85.1 元 vs 61.2 元）。</li>
+            <li><b>大促期预算预排：</b>费比空间近一倍，可参考商流测算放宽投放考核目标，但要与复购治理同步——否则加投只是加速漏水。</li>
+          </ul>
+          <p><b>验证指标：</b>付费渗透率 60.10% → 50%；广告 ROI 2.499 → 3.0；公域自然 GMV 占比 12.85% → 17%。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 三 ================= -->
+  <section class="sec">
+    <div class="sec-h"><span class="n">三</span><h2>四力 · 业务诊断与关键行动</h2>
+      <span class="hint">排序依据：先看三环哪一项失分最多、依赖关系最强；再看哪个力能真正解开它</span></div>
+    <div class="sec-b">
+      <p class="lead"><b>先纠正一个容易照抄的结论。</b>行业里大多数内衣店的问题是「拉新乏力」，但天一恰恰不是——新客 47.1 万、CAC 13.12 元（健康线 ≤80）、新客 GMV 同比 +548%，<strong>拉新能力是天一的长板，不是短板</strong>。它真正的问题在另一端：<b>新客买完就不见了，复购 1.8%、老客 GMV 同比 −73.7%（全表唯一 0 分项）、客单价 88.75 元只有标杆的一半。</b></p>
+
+      <p class="lead">把这三个数字放到一起，指向的是同一个东西：<strong>天一的货盘里没有「值得再买一次」的商品。</strong>199 元塑形款卖的是「穿上一周见效」的一次性冲动，70–100 元的内裤/文胸才是能反复买的品类——但后者只占 24.65% 的 GMV，且没有被当成复购入口运营。<b>所以四力的顺序必须倒过来：商品力（货盘结构）是根，品牌力（复购理由）是果，内容力与投放力是放大器。</b></p>
+
+      <div class="ov" style="margin-bottom:22px">
+        <div class="ovr hd"><div>优先级</div><div>四力 / 要解的那个数</div><div class="os">为什么是这个顺序</div></div>
+        <div class="ovr">
+          <div class="oc"><i>①</i>P0</div>
+          <div class="om"><b>商品力</b>｜退款 29.69% + 客单 88.75 元 + 复购 1.8%</div>
+          <div class="os" style="text-align:left;font-family:inherit;font-size:12.2px;line-height:1.55">三者同源：货盘结构决定复购理由。不修货，其他三力无处发力</div>
+        </div>
+        <div class="ovr">
+          <div class="oc"><i>②</i>P0</div>
+          <div class="om"><b>品牌力</b>｜复购 1.8% + 老客 GMV −73.7%</div>
+          <div class="os" style="text-align:left;font-family:inherit;font-size:12.2px;line-height:1.55">不是「拉新不足」，是「拉来没有第二次」——承接商品力</div>
+        </div>
+        <div class="ovr">
+          <div class="oc"><i>③</i>P1</div>
+          <div class="om"><b>内容力</b>｜短视频 10.34% + 单场集中度 23.1%</div>
+          <div class="os" style="text-align:left;font-family:inherit;font-size:12.2px;line-height:1.55">自播 GPM 5,960 元是长板，缺的是可复制的头部方法论</div>
+        </div>
+        <div class="ovr">
+          <div class="oc"><i>④</i>P1</div>
+          <div class="om"><b>投放力</b>｜CVR 2.82% + 付费渗透 60.10% + ROI 2.499</div>
+          <div class="os" style="text-align:left;font-family:inherit;font-size:12.2px;line-height:1.55">费比 13.28% 有近一倍空间，但承接不住，加投只会放大浪费</div>
+        </div>
+      </div>
+
+      <!-- ① -->
+      <div class="force">
+        <div class="fh">
+          <span class="fn2">①</span>
+          <div>
+            <div class="ft">商品力｜优先级 1 · 主矛盾：货盘结构没有「复购理由」</div>
+            <div class="fs">对应一环失分：退款率 29.69%（66.2）、客单价 88.75 元（51.0）、复购率 1.8%（10.1）</div>
+          </div>
+          <div class="fb"><span class="badge b-r">P0 · 立即启动</span></div>
+        </div>
+        <div class="fbody">
+          <div class="fcols">
+            <div class="fcol c1">
+              <div class="ch"><i>1</i>数据表现（框架先行）</div>
+              <div class="cb"><div class="hd">①-1 价格带结构：赚得最多的档位，退款也最狠</div>
+<p>6,217 行 SKU 按 <code>product_id</code> 合并后只有 <b>197 个在卖商品</b>（平均每款 31.6 个价格档）。<b>TOP10 占 69.70%、TOP30 占 92.9%</b>——典型「少数爆款撑全店」。</p>
+<p><b>160–200 元档</b>占 GMV <span class="num">51.64%</span>，每 100 元只实收 <span class="num">61.2 元</span>；<b>70–100 元档</b>退款仅 <span class="num g">14.86%</span>、实收 <span class="num g">85.1 元</span>，却只占 <span class="num">24.65%</span>。</p>
+<p class="mini">按此测算：若 160–200 元档的一半迁到 70–100 元档，同 GMV 下净收入约多 515 万（理想值，仅示意方向）。</p>
+
+<div class="hd">①-2 商品健康度：达播侧逐月恶化</div>
+<p>达播月退款 7 月 <span class="num">19.3%</span> → 8 月 18.9% → 9 月 22.6% → 10 月 23.0% → 11 月 <b>28.4%</b>，<b>五个月单调爬升</b>；同期自播 13.87%，双 11 全周期达播侧 <b>33.10%</b>。退款率 &gt;20% 的达人贡献了达播 GMV 的相当大一块——<b>退款不是长尾散点，是主力贡献</b>。</p>
+
+<div class="hd">①-3 退款 TOP8：前 8 款吃掉 70% 的退款</div>
+<p>前 8 款合计 GMV 2,632.5 万、退款 <span class="num">870.1 万</span>，占全店退款 <b>70.0%</b>（1,242.1 万）。其中 <b>5 款是 199 元塑形 / 免穿类</b>，退款率 33.05–48.88%。</p>
+<p>同为 199 元档，<b>基础款内裤退款 14.02%</b>（草本初色花漾蕾丝），<b>功能款骑行服退款 42.42%</b>（南极人塑形收腹）——<b>差 3.0 倍</b>。</p>
+
+<div class="hd">①-4 货盘宽度：是「价格档」虚撑的，不是「品类」撑的</div>
+<p>197 个商品里，<b>长尾 167 个合计只做 7.1%</b>。这些不是新品储备，而是同一款货的 31.6 个价格档。<b>真正缺的是能反复买的基础款子品线</b>：内裤 / 文胸 / 保暖背心，当前 GMV 占比仅 <b>8%</b>。</p></div>
+            </div>
+            <div class="fcol c2">
+              <div class="ch"><i>2</i>诊断归因（纯数据论证）</div>
+              <div class="cb"><p><b>归因一：高价功能型用「效果承诺」换转化，退款是卖点设计的必然代价。</b></p>
+<p>199 元塑形/免穿/骑行款的话术全是「收腹、显瘦、立挺、承托」，这类承诺在镜头前极好卖（点击成交 27.62%），但穿上一周没达到预期就退——<b>42.42% 不是运营失误，是卖点类型的必然结果</b>。</p>
+<p>反过来，70–100 元内裤/文胸卖「材质、克重、不勒腰」，退货率天然只有 14.02–14.86%。<b>同品牌、同主播、同货源，退款差 3 倍，差别只在卖点类型。</b></p>
+
+<p><b>归因二：货盘只在为「一次性成交」服务。</b></p>
+<p>客单价 88.75 元（标杆 101–150 元）+ 首单客单 82.2 元（标杆 676.7 元）= <b>单件试用型结构</b>。复购客单 71.4 元 &lt; 首单 82.2 元，<b>复购买得比首次还便宜</b>——说明复购发生在低价内裤上，高价款买过就不再买。</p>
+
+<p><b>归因三：商详页与外层素材卖点断层。</b></p>
+<p>商品曝光点击率 <span class="num g">31.78%</span>（标杆 5.3% 的 6 倍）说明外层素材极强，但小店 CVR 只有 <span class="num">2.82%</span>（行业中位 4–9%）。<b>点进来的人看到的，不是他在短视频里被承诺的东西。</b>这是商品呈现问题，不是投放问题。</p>
+
+<p><b>归因四（工具层面）：商品不聚合直接铺 ID，结论会被活动切片打碎。</b></p>
+<p>几百个 product_id 直接对比，会得到「TOP10 只占 31.5% 但 TOP3 占 84%」这类自相矛盾的读数。本文已按 product_id 合并，才得出「TOP10 69.70%」这个可用结论。</p>
+
+<div class="mini" style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--line2)">
+<b>判定边界：</b>以上四条均可用本报告数据直接验证。<b>「为什么当初这样组货」不在数据里</b>——那属于客户动作台账，见右列待补项。
+</div></div>
+            </div>
+            <div class="fcol c3">
+              <div class="ch"><i>3</i>解法打法（案例卡 + 工具 + To Do）</div>
+              <div class="cb"><div class="hd">已验证的样板：同集团内的正向案例</div>
+<p><b>草本初色花漾蕾丝高腰内裤</b>：GMV 550.6 万、退款 <span class="num g">14.02%</span>、客单 50/70/100 元、自播占比 89.4%。<b>它证明了「基础款 + 材质卖点 + 多档定价」在高价盘里也能跑出低退款</b>——这是全店最值得复制的单品模型。</p>
+
+<div class="hd">工具：退款-实收换算器</div>
+<div class="toolcard"><b>为什么需要它：</b>GMV 排名会把 160–200 元档排到第一，但它每 100 元 GMV 只落 61.2 元；70–100 元档只占 24.65%，却落 85.1 元。<b>按 GMV 排序会持续把预算推向最不赚钱的档位。</b>
+<div class="trow"><span class="tf">实收 = GMV × (1 − 退款率)</span><span class="tf">净利 = 实收 × 毛利率 − 退货成本</span></div>
+<ul>
+<li><b>怎么用：</b>任何新品上架前先填「目标客单 / 预估退款率」，算出实收；<b>实收 &lt; 70 元的不进主推位</b>，只做引流。</li>
+<li><b>排序口径：</b>组货会、投放加预算、达人寄样三处统一按实收排，不按 GMV 排。</li>
+<li><b>复核频率：</b>每 30 天用当月退款率重算一次，退款率上行自动降档。</li>
+</ul></div>
+
+<div class="hd">To Do（可执行动作）</div>
+<div class="todo">
+<div class="tt2">P0 · 立即启动（不依赖新增能力）</div>
+<ol>
+<li><b>70–100 元档改「复购入口」</b>：单独建复购专区，内裤/文胸/保暖背心按 3 件装、5 件装组货；199 元款包裹内嵌该档复购券（面额覆盖到 70 元）；直播间设「老客专享」链接只挂该档。<span class="mini">验证：该档 GMV 占比 24.65% → 32%</span></li>
+<li><b>199 元款退款专项</b>：把「塑形·收腹·显瘦·立挺」改为可验证描述（克重、压力值、适用身型、尺码建议）+ 尺码助手 + 试穿视频 + 7 天无理由。<span class="mini">验证：这 5 款退款 → 28% 以下；全店 29.69% → 26%</span></li>
+<li><b>复制样板店做法</b>：把门店 D（退款 13.98%）的呈现方式整体搬到门店 A（41.62%）同价位商品。<span class="mini">验证：差距从 27.6pp 收窄到 10pp 内</span></li>
+<li><b>商详页卖点 1:1 对齐</b>：引流短视频里的核心卖点，在商详首屏用同一句文案、同一张图复现。<span class="mini">验证：小店 CVR 2.82% → 4.5%</span></li>
+<li><b>达播准入分层</b>：退款率 &gt;20% 的达人设门槛、超线降档或停投；考核从「GMV 规模」改为「GMV × 净留存」。<span class="mini">验证：达播退款 33.10% → 25% 内</span></li>
+</ol>
+</div>
+<div class="todo">
+<div class="tt2">P1 · 60 天</div>
+<ol>
+<li><b>基础子品线扩厚度</b>：先优化子品线商详与尺码体系，再开全店托管 + 单链路放量。<span class="mini">验证：子品线 GMV 占比 8% → 15%</span></li>
+</ol>
+</div>
+
+<div class="ask"><b>待客户补充（数据里没有的）</b><br>
+① 199 元塑形/免穿款是否有过版型调整记录？哪一版退款最高？<br>
+② 70–100 元内裤/文胸的供应是否稳定（能否承接放量后的复购流量）？<br>
+③ 多件装/组合装能否改分件发货（需供应链确认）？当前哪些 SKU 属多件装、各自退款率多少？<br>
+④ 商详页与外层素材卖点不一致，是设计问题还是运营问题？</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ② -->
+      <div class="force">
+        <div class="fh">
+          <span class="fn2">②</span>
+          <div>
+            <div class="ft">品牌力｜优先级 2 · 主矛盾：不是拉新不足，是「拉来没有第二次」</div>
+            <div class="fs">对应一环失分：月复购 1.8%（10.1）、老客 GMV −73.7%（0.0，全表唯一零分项）</div>
+          </div>
+          <div class="fb"><span class="badge b-r">P0 · 立即启动</span></div>
+        </div>
+        <div class="fbody">
+          <div class="fcols">
+            <div class="fcol c1">
+              <div class="ch"><i>1</i>数据表现（框架先行）</div>
+              <div class="cb"><div class="hd">②-1 先立结论：拉新不是短板</div>
+<p>新客 <b>47.1 万</b>、CAC <b>13.12 元</b>（健康线 ≤80）、新客 GMV 同比 <b>+548.15%</b>、广告消耗同比 +2,398%。<b>拉新规模、成本、增速三项都健康。</b>行业常见的「新客买不动」在天一不存在。</p>
+
+<div class="hd">②-2 结构判定：新客占比逼近 100%，是结构失衡</div>
+<p>11 月新客 167,984 人 vs 老客 2,844 人，<b>新老比 59:1</b>；新客 GMV 占 98.5%，老客仅 <b>1.5%</b>。</p>
+<p>老客 GMV 同比 <span class="num">−73.7%</span>，是<b>全表唯一 0 分项</b>；月复购 <b>1.8%</b>（标杆 22.2%）。</p>
+
+<div class="hd">②-3 私域：效率最高，池子最小</div>
+<p>私域 GPM <span class="num g">11,267 元</span>——<b>全店最高</b>，是公域自然流（1,899 元）的 5.9 倍、广告流（9,534 元）的 1.18 倍。</p>
+<p>但私域 GMV 只占 <b>1.45%</b>、进房人数仅 <b>26,095 人</b>（占 0.71%）。<b>47 万成交人没有被沉淀成可触达资产。</b></p>
+
+<div class="hd">②-4 品牌资产：三项关键数据全空</div>
+<p>会员消费占比（健康线 ≥15%）、关注/粉丝团规模、复购券核销率——<b>均未采集</b>。没有这三项，无法判断品牌力该投多少。</p>
+
+<div class="hd">②-5 心智与资产（四维框架，数据可得部分）</div>
+<p><b>品牌声量：</b>5R 总资产 / 行业排名 / 拉新蓄水 / 90 天趋势拐点 —— <b>未采集</b>。</p>
+<p><b>品牌种草：</b>种草效率、流转率、重点 R3 占比 —— <b>未采集</b>。<span class="mini">（5R 框架需小红书/抖音等平台数据，本次客户只提供视频号 BI，属数据边界外）</span></p>
+<p><b>品牌好感度：</b>心智结构（触达/互动/赞赏/搜索占比）——<b>未采集</b>。</p>
+<p><b>品牌竞争：</b>跨店种草抢夺流向 —— <b>未采集</b>。<span class="mini">（需竞品侧数据，本次不具备）</span></p>
+<p class="mini" style="margin-top:6px"><b>本节处理方式：</b>按方法要求「若未采集则如实标注、不虚构」。5R 与竞争两块整体留空，等客户开通对应数据源后补。</p></div>
+            </div>
+            <div class="fcol c2">
+              <div class="ch"><i>2</i>诊断归因（纯数据论证）</div>
+              <div class="cb"><p><b>归因一：没有把一次成交变成关系的机制。</b></p>
+<p>私域 GPM 11,267 元已证明「这批人极好转化」，但池子只有 26,095 人。<b>全店效率最高的池子，是最大的池子里最小的那一个</b>——这不是客户不愿意复购，是<b>没有人把他们装进一个可触达的地方</b>。</p>
+
+<p><b>归因二：会员与复购机制缺位。</b></p>
+<p>复购间隔 22 天（标杆 18.6 天）说明<b>有一批人买完很快又买</b>，但没有任何机制去放大这批人。内衣复购周期 3–6 个月，22 天是很短的窗口——<b>不是「周期没到」，是「没人提醒」</b>。</p>
+
+<p><b>归因三：新客复购率 7.3% 高于行业 5.5%，说明「质」没问题，缺的是「量」。</b></p>
+<p>愿回来的人是有的，但基数太薄（98.2% 的新客再也没回来）。<b>所以解法不是提高满意度，是建触达机制 + 补复购货盘</b>——两件事都只依赖运营动作。</p>
+
+<p><b>归因四：品牌资产没有转化为拉新效率。</b></p>
+<p>广告渗透 65.3%、自然流 GMV 仅 12.85%（标杆 17%）——<b>不是投放投得多，是品牌没带来免费流量</b>。两个品牌在用户侧没有形成「认牌子来买」的差异，所以每次拉新都要重新付费。</p>
+
+<div class="mini" style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--line2)">
+<b>一个必须说清的口径差异：</b>新老客模块「11 月 1,551.8 万 / 新客 167,984 / 客单 91 元」与整体模块「1,551.8 万 / 170,831 人 / 客单 90.8 元」完全对得上（170,831 × 90.8 ≈ 1,551 万）。<b>所以 91 元是全店客单，82.2 元是首单客单</b>，是两个指标。<b>结论不是「复购客买贵」，而是「老客确实更有价值，只是人数太少」。</b>
+</div></div>
+<div class="mini" style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--line2)">
+<b>判定边界：</b>「拉新不贵、留存不好」可由本报告数据直接验证；<b>「为什么没沉淀」不在数据里</b>——是否建过会员体系、是否做过订单后触达，属客户动作台账（见右列待补项）。
+<b>数据边界：</b>四维心智中的声量 / 种草 / 好感度 / 竞争<b>全部未采集</b>，本力结论只基于交易侧数据，<b>不外推到品牌资产规模</b>。
+</div>
+            </div>
+            <div class="fcol c3">
+              <div class="ch"><i>3</i>解法打法（案例卡 + 工具 + To Do）</div>
+              <div class="cb"><div class="hd">对照案例（同集团内）</div>
+<p><b>两个品牌差 16.7pp：</b>南极人（授权品牌）退款 35.94% vs 草本初色（自有品牌）19.23%。</p>
+<p><b>这不是运营差异，是货与人群的差异</b>——但在拿到两品牌各自的复购率与会员占比之前，<b>不能断定「自有品牌更好」</b>，只能标记为「最值得查清的一条线索」。</p>
+
+<div class="hd">工具：22 天复购触发表</div>
+<div class="toolcard"><b>为什么是 22 天：</b>实测复购间隔 22.0 天（标杆 18.6 天）——<b>有一批人买完很快又买，但没有机制放大这批人</b>。触发点按实测间隔设，不按行业习惯的「3–6 个月」设。
+<div class="trow"><span class="tf">T+7 同款换色</span><span class="tf">T+14 尺码复购券</span><span class="tf">T+22 新季上新</span></div>
+<ul>
+<li><b>入池：</b>成交即入池，按「买过 199 元塑形款」与「买过 70–100 元内裤」分两层，话术不混用。</li>
+<li><b>出池：</b>30 天未二次下单转沉睡池，只接大促唤醒，不再日常打扰。</li>
+<li><b>红线：</b>私域 GPM 11,267 元靠信任，<b>只推新品内测与尺码答疑，不推硬广</b>。</li>
+</ul></div>
+
+<div class="hd">To Do</div>
+<div class="todo">
+<div class="tt2">P0 · 立即启动</div>
+<ol>
+<li><b>私域池做成可复投资产</b>：16 家店成交用户统一沉淀到一个企微/社群池，按「买过 199 元塑形款」与「买过 70–100 元内裤」分两层；只推「新品内测 + 尺码答疑」，<b>不推硬广</b>（私域 GPM 高靠信任）。<span class="mini">验证：私域进房 0.71% → 2%；私域 GMV 1.45% → 2.5%</span></li>
+<li><b>首单后 7 / 30 / 90 天三次触达</b>：7 天推同款加购换色、30 天推尺码复购券、90 天推新季上新。<span class="mini">验证：月复购 1.8% → 3.5%；每提升 1pp ≈ 33 万/月</span></li>
+<li><b>补齐三项品牌资产数据</b>：会员消费占比、关注/粉丝团规模、复购券核销率。<span class="mini">从平台会员后台导出，客户侧操作</span></li>
+<li><b>查清两品牌差异来源</b>：两品牌各自的复购率、会员占比、退货原因分类。<span class="mini">决定品牌投入往哪边倾斜</span></li>
+</ol>
+</div>
+<div class="todo">
+<div class="tt2">P1 · 60 天</div>
+<ol>
+<li><b>降低付费拉新依赖</b>：广告渗透 65.3% → 55%，靠自然流（12.85% → 17%）与私域把分母做大，<b>不砍预算</b>（单砍必掉 GMV）。</li>
+</ol>
+</div>
+
+<div class="ask"><b>待客户补充</b><br>
+① 有没有做关注 / 粉丝团 / 企微沉淀？私域 26,095 人是怎么来的（直播间引导 / 客服加微 / 订单后触达）？<br>
+② 两品牌是否共用工厂与版型？若共用，16.7pp 的差异就只能来自话术与人群。<br>
+③ 是否有会员体系、复购券、首单后触达动作？若从未建会员体系，请直接说明「无」。<br>
+④ 47 万成交人里可触达的有多少？用什么渠道触达？</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ③ -->
+      <div class="force">
+        <div class="fh">
+          <span class="fn2">③</span>
+          <div>
+            <div class="ft">内容力｜优先级 3 · 承接放大：自播效率长板，头部方法论复制是短板</div>
+            <div class="fs">对应二环失分：自播 ROI 2.499（45.0）、短视频供给缺位</div>
+          </div>
+          <div class="fb"><span class="badge b-y">P1 · 60 天</span></div>
+        </div>
+        <div class="fbody">
+          <div class="fcols">
+            <div class="fcol c1">
+              <div class="ch"><i>1</i>数据表现（框架先行）</div>
+              <div class="cb"><div class="hd">③-1 整体漏斗：全链健康 ✅</div>
+<p>曝光 794.1 万 → 进房率 <span class="num g">43.12%</span>（标杆 32%）→ 商品点击 <span class="num g">31.78%</span>（标杆 5.3%）→ 点击成交 <span class="num g">27.62%</span>（标杆 18%）→ GPM <span class="num g">5,960 元</span>（标杆 1,100 元）。<b>四项全面跑赢，两项是数倍差距。</b></p>
+
+<div class="hd">③-2 短视频：退款率最低，供给最少</div>
+<p>短视频 GMV <b>432.8 万占 10.34%</b>（标杆 4.8%）、<b>退款率全场景最低</b>，但无系统生产、无 KOC 体系。<b>全店「效率最高、供给最少」的触点。</b></p>
+
+<div class="hd">③-3 分来源源流（按视频号）</div>
+<p><b>南极人轻奢保暖</b>一个账号 1,545.6 万（<span class="num">75.74%</span>，GPM 8,482 元）；<b>南极人保暖衣</b> 112 场（场次最多）只做 308.6 万、GPM <span class="num">2,396 元</span>——是前者的 <b>28%</b>。</p>
+<p>其余：草本初色甄选内裤 105.5 万（GPM 7,121）、南极人肌底衣 40.9 万（5,232）、草本初色塑身保暖 33.5 万（5,943）、秒缇 6.6 万（2,102）。</p>
+
+<div class="hd">③-4 内容投放效率：没跑出「大场」</div>
+<p>单场 GMV 的 <b>TOP10 集中度仅 23.1%</b>（行业头部 30%+）；<b>后 50% 场次（149 场）合计 75 万、占 3.68%</b>，其中 15 场零成交。</p>
+<p>场均时长 <b>16.2h</b>（最高 19.8h）：8–16h 档 GPM <span class="num g">8,046 元</span> &gt; ≥16h 档 <span class="num">5,110 元</span>——<b>开得越久，单位效率越低</b>。</p>
+
+<div class="hd">③-5 内容链路：种草 → 搜索承接 → 流转</div>
+<p><b>① 种草端（有数据，强）：</b>短视频 GMV 432.8 万（占 10.34%）、退款率全场景最低；直播进房率 <span class="num g">43.12%</span>、商品点击 <span class="num g">31.78%</span>。<b>「内容 → 进房」这一段是全链最强的一环。</b></p>
+<p><b>② 搜索承接（未采集，空白）：</b>视频号搜索与小店搜索的承接量、搜索词结构、看完内容后的主动搜索率——<b>均未采集</b>。<span class="mini">（属数据边界外：本次只有视频号 BI，无站内搜索数据）</span>这一段不能评价，只能标记为空白。</p>
+<p><b>③ 流转（有数据，弱）：</b>私域 GMV 仅 <b>1.45%</b>、进房 0.71%——<b>内容带来的兴趣没有沉淀成可再次触达的关系</b>；短视频→直播的引流也无体系化供给（周更条数未知）。</p>
+<p class="mini" style="margin-top:2px"><b>链路判定：种草强、承接空白、流转弱。断点在中间与末端，不在内容生产本身</b>——所以本力的动作是「复制头部 + 补流转」，不是「做得更好看」。</p>
+
+<div class="mini" style="margin-top:8px"><b>范围说明：</b>本节只覆盖视频号生态内的直播与短视频。<b>KOC 分发型内容、朋友圈九图素材不在本次数据范围内</b>，未采集，不在此评价。</div></div>
+            </div>
+            <div class="fcol c2">
+              <div class="ch"><i>2</i>诊断归因（纯数据论证）</div>
+              <div class="cb"><p><b>归因一：能力集中在一个账号，等于没有能力。</b></p>
+<p>轻奢保暖一个账号做 75.74%，其余 5 个账号合计 24.26%。<b>这不是「矩阵」，是「一个爆款账号带五个陪跑账号」</b>——主播变动或流量波动，3/4 的 GMV 直接失速。</p>
+
+<p><b>归因二：场次在「熬时长」而不是「提效率」。</b></p>
+<p>保暖衣 112 场、场均 19.8h、GPM 2,396 元；而 8–16h 档 GPM 8,046 元。<b>时长与产出呈反向关系</b>，说明延长开播只是在摊薄单位效率。后 50% 场次消耗主播与场控工时，产出接近零。</p>
+
+<p><b>归因三：短视频是免费的高质量流量，但没人供给。</b></p>
+<p>占 10.34%、退款率全场景最低，说明这个触点人群质量最好、退货最少。<b>但它没有体系化生产，是全店「效率最高、供给最少」的错配。</b></p>
+
+<p><b>归因四：头部素材的复制机制缺位。</b></p>
+<p>TOP10 场次只占 23.1%，说明<b>没有跑出「大场」</b>。问题不是「做不出好内容」，是「做出来了但没有被识别、提炼、批量复制」——<b>这直接限制了投放侧的素材起量</b>（见④）。</p>
+
+<div class="mini" style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--line2)">
+<b>判定边界：</b>「为什么只有一个账号跑出来」超出数据范围——可能是主播个人能力、账号权重、也可能是流量资源人为倾斜，<b>三者解法完全不同，必须由客户回答</b>（见右列）。
+</div></div>
+            </div>
+            <div class="fcol c3">
+              <div class="ch"><i>3</i>解法打法（案例卡 + 工具 + To Do）</div>
+              <div class="cb"><div class="hd">已验证的样板：轻奢保暖账号</div>
+<p>74 场、GMV 1,545.6 万、场均 20.9 万、GPM <span class="num g">8,482 元</span>、进房率 49.3%、场均涨粉 542.9。<b>这是全店唯一跑通的「大场模型」，要做的不是再造一个，是把它拆解成标准动作。</b></p>
+
+<div class="hd">工具：场次效率看板</div>
+<div class="toolcard"><b>为什么需要它：</b>场均 16.2h、最高 19.8h，而 8–16h 档 GPM 8,046 元 &gt; ≥16h 档 5,110 元——<b>「熬时长」和「提效率」是反向的，肉眼看不出来，必须靠表。</b>
+<div class="trow"><span class="tf">每场记 4 个数：时长 / GMV / GPM / 成交人数</span><span class="tf">达标线 8,046 元</span><span class="tf">淘汰线 2,396 元</span></div>
+<ul>
+<li><b>排期规则：</b>新场次先按 8–16h 排，GPM 连续 3 场低于淘汰线即停，产能转给高效时段。</li>
+<li><b>复制规则：</b>GPM &gt; 8,046 的场次，48 小时内拆脚本模板，进「提炼—翻拍—放量」队列。</li>
+<li><b>口径：</b>只比 GPM，不比 GMV 绝对值——长场次 GMV 天然高，会导致误判。</li>
+</ul></div>
+
+<div class="hd">To Do</div>
+<div class="todo">
+<div class="tt2">P0 · 立即启动</div>
+<ol>
+<li><b>停长尾、提效率</b>：保暖衣场次 112 → 50 以内，砍掉的时段转给轻奢保暖加播；单场从「熬 20 小时」改「8–16 小时高效场」。<span class="mini">验证：整体 GPM 5,960 → 7,000+；场次 299 → 230 且 GMV 不降</span></li>
+<li><b>停掉零成交场次</b>（15 场）与明显长尾场次，产能集中到高效时段。</li>
+<li><b>话术从效果承诺转向可感知描述</b>：「显瘦·收腹·立挺」→「不勒腰·活动方便·洗后不变形」。<b>与商品力第 2 条是同一动作的两端，只改商详不改话术无效。</b></li>
+</ol>
+</div>
+<div class="todo">
+<div class="tt2">P1 · 60 天</div>
+<ol>
+<li><b>建「提炼—翻拍—放量」机制</b>：轻奢保暖 TOP3 场次话术拆成脚本模板，批量翻拍到其他账号；用短视频承接二次分发。<span class="mini">验证：TOP10 集中度 23.1% → 28%+</span></li>
+<li><b>短视频供给体系化</b>：建周更节奏，内容围绕材质/克重/穿着场景。<span class="mini">验证：短视频 GMV 占比 10.34% → 15%</span></li>
+<li><b>账号矩阵差异化</b>：甄选内裤做「内裤专精」、肌底衣做「保暖打底」，避免六号同质化。<span class="mini">验证：单一账号占比 75.74% → 65% 内</span></li>
+</ol>
+</div>
+
+<div class="ask"><b>待客户补充</b><br>
+① 只有一个账号跑出来的真实原因（主播能力 / 流量资源倾斜 / 账号权重）？<br>
+② 后 50% 场次（149 场）的人力成本与战略意图——是否为养号、测品、清库存？若承担养号功能则不能纯按 GMV 砍，请注明保留多少场。<br>
+③ 周更 N 条的 N 是多少（需按现有剪辑产能与主播工时确定）？<br>
+④ 直播间话术里「塑形/收腹/显瘦」的承诺强度，11 月是否加码？<br>
+⑤ 商品曝光点击率 31.78% 是靠什么做到的？可否复制到其他账号？</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ④ -->
+      <div class="force">
+        <div class="fh">
+          <span class="fn2">④</span>
+          <div>
+            <div class="ft">投放力｜优先级 4 · 放大器：费比有空间，但承接不住，加投只会放大浪费</div>
+            <div class="fs">对应三环失分：小店 CVR 2.82%（31.7）、付费渗透 60.10%（34.7）、广告 ROI 2.499（60.0）</div>
+          </div>
+          <div class="fb"><span class="badge b-y">P1 · 横切承接</span></div>
+        </div>
+        <div class="fbody">
+          <div class="fcols">
+            <div class="fcol c1">
+              <div class="ch"><i>1</i>数据表现（框架先行）</div>
+              <div class="cb"><div class="hd">④-1 基建勤勉度：买人不贵、费比不高 ✅</div>
+<p>消耗同比 <b>+2,398.29%</b>（22 万/月 → 103 万/月），广告成交 2,513.2 万（占全店 <b>60.08%</b>），全域费比 <span class="num g">13.28%</span>（健康线 ≤20%），CAC <span class="num g">13.12 元</span>（健康线 ≤80）。</p>
+<p>全店口径每 1 元广告换 <b>7.53 元</b> GMV（2,513.2 ÷ 555.8）——<b>ROI 2.499 是被低估的</b>，因为 2,142.6 万成交发生在直播间外，未计入分子。</p>
+
+<div class="hd">④-2 真正的断点在承接，不在采买</div>
+<p>小店链路 CTR <b>优于 78% 同行</b> → 采买强；但小店 CVR <span class="num">2.82%</span>（行业中位 4–9%）→ <b>承接弱</b>。</p>
+<p>自播 ROI <span class="num">2.499</span>（健康线 ≥3.0）——唯一低于标杆的效率指标。</p>
+
+<div class="hd">④-3 渗透率超标：投放已在替自然流干活</div>
+<p>付费渗透率 <span class="num">60.10%</span>（健康 25–45%）。自然流 GMV 仅 12.85%（标杆 17%）、非广告成交占 39.92%（标杆 87.1%）。</p>
+
+<div class="hd">④-4 素材侧四项全空</div>
+<p>起量率、Top10 素材集中度、周产素材条数、广告 CTR —— <b>全部未采集</b>（健康线 ≥6% / ≥28% / ≥20 条）。<b>连「起量率是 1.6% 还是 16%」都无从判断，这是所有投放优化的前提。</b></p>
+
+<div class="mini" style="margin-top:8px"><b>配对闸门（按方法要求）：</b>对账闸门——广告消耗合计与客户确认数一致（555.76 万，≥95% 可通过）；行业选择闸门——本客户为单品类经营，无需跨行业归一。<b>两道闸门均已通过。</b></div></div>
+            </div>
+            <div class="fcol c2">
+              <div class="ch"><i>2</i>诊断归因（纯数据论证）</div>
+              <div class="cb"><p><b>归因一：这是商品与内容问题在投放端的显影。</b></p>
+<p>CTR 优于 78% 同行、CVR 却只有 2.82%——<b>点进来的人看到的不是素材里被承诺的东西</b>（商详卖点断层），也<b>不是「值得再买一次」的货</b>（货盘结构）。<b>所以投放力只能排第 4：它修不了根，只能放大已经修好的部分。</b></p>
+
+<p><b>归因二：结构失衡，而非效率不足。</b></p>
+<p>直播链路已接近天花板（GPM 5,960 元是高基数），继续加投边际收益递减；小店链路是唯一有大幅提升空间的链路；而自播占 82.86%，预算结构「直播独大」。</p>
+
+<p><b>归因三：素材侧数据缺失，导致无法做「砍 or 加」的判断。</b></p>
+<p>这是 19 项未采集指标里最影响判断的一组——<b>没有这四个数，任何「砍素材 / 加倍投放」的建议都是拍脑袋</b>。</p>
+
+<p><b>归因四：付费渗透超标是结果，不是原因。</b></p>
+<p>60.10% 的渗透率说明<b>自然流没有被激活</b>，投放承担了本该由内容与品牌完成的工作。<b>所以解法不是砍预算，是先把自然流与私域的分母做大。</b></p></div>
+<div class="mini" style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--line2)">
+<b>判定边界：</b>「采买强、承接弱」由 CTR（优于 78% 同行）与 CVR（2.82%）的错位直接验证；<b>但素材侧四项全空，因此本力不下「素材好坏」的结论，只下「承接不足」的结论</b>。
+<b>数据边界：</b>付费渗透 60.10% 是结果指标，不能反推投放策略对错；分步转化数据与素材侧四项补齐前，投放优化的颗粒度止于此。
+</div>
+
+            </div>
+            <div class="fcol c3">
+              <div class="ch"><i>3</i>解法打法（案例卡 + 工具 + To Do）</div>
+              <div class="cb"><div class="hd">已验证的样板：自播链路</div>
+<p>自播占直播 <b>82.86%</b>、退款 <span class="num g">13.87%</span>；达播退款 <span class="num">33.10%</span>——<b>差 19.2pp</b>。自播 ROI 2.499 虽未达 3.0，但它是<b>唯一「投得进去、退得回来」的链路</b>，也是全店 60.08% 广告成交的实际载体。<b>加投的第一顺位是自播与短视频，不是达播。</b></p>
+
+<div class="hd">工具：双闸门 + 素材四格</div>
+<div class="toolcard"><b>闸门（不通过不给建议）：</b>对账闸门——广告消耗合计与客户确认数一致（555.76 万，偏差 ≤5%）；行业选择闸门——单品类经营，无需跨行业归一。<b>两道均已通过。</b>
+<div class="trow"><span class="tf">起量率 / Top10 集中度 / 周产条数 / CTR</span><span class="tf">当前 0/4</span></div>
+<ul>
+<li><b>素材四格填满前</b>，只允许做「承接侧」优化，不允许做「砍素材 / 加倍投放」的决策。</li>
+<li><b>四格填满后</b>，砍的标准是「起量率低于健康线且 CTR 低于账户均值」，两条同时满足才砍。</li>
+<li><b>唯一例外：</b>退款率 &gt; 20% 的款直接停投，不需要等四格。</li>
+</ul></div>
+
+<div class="hd">To Do</div>
+<div class="todo">
+<div class="tt2">P0 · 2 周内（先补数据，再谈优化）</div>
+<ol>
+<li><b>补齐素材侧 4 项</b>：起量率、Top10 素材集中度、周产素材条数、广告 CTR。<b>这是投放所有优化的前提。</b></li>
+<li><b>小店落地页重组</b>：外层素材与商详页卖点一致。<b>与商品力第 4 条为同一动作，两力在此交汇。</b><span class="mini">验证：CVR 2.82% → 7%；同消耗下 GMV +60%</span></li>
+</ol>
+</div>
+<div class="todo">
+<div class="tt2">P1 · 60 天</div>
+<ol>
+<li><b>预算结构从「直播独大」转「直播 + 小店」</b>：增量预算优先给小店与短视频，<b>存量不动</b>。</li>
+<li><b>高退款款不投、低价健康款加投</b>：把 160–200 元档部分预算挪到 70–100 元档（实收 85.1 元 vs 61.2 元）。<span class="mini">验证：自播 ROI 2.499 → 3.0</span></li>
+<li><b>付费渗透 60.10% → 50%</b>：靠自然流（12.85% → 17%）与私域（1.45% → 2.5%）做大分母。<b>三条必须同时做，单独砍预算只会掉 GMV。</b></li>
+</ol>
+</div>
+
+<div class="mini" style="margin-top:9px;padding-top:8px;border-top:1px dashed var(--line2)">
+<b>费比为什么不作为一条 To Do：</b>13.28% 距 20% 健康线有近一倍空间、大促可容忍至 16%，<b>但这笔空间不能单独释放</b>——若复购与退款治理没同步，加投只是加速漏水。所以它是<b>所有投放动作的前置约束</b>，不是独立动作。
+</div>
+
+<div class="ask"><b>待客户补充</b><br>
+① 消耗从 22 万/月冲到 103 万/月，是加了账户还是加了预算？<br>
+② 是否有 ADQ 与全域通并行？两者 ROI 分别多少？<br>
+③ 小店 CVR 2.82% 的漏斗断点具体在哪一步（曝光→点击→加购→支付）？需分步转化数据，没有它只能整页重做。<br>
+④ 若投放后台不提供素材侧 4 项，请告知实际能看到的素材维度，我按可得数据重设判断口径。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 四 ================= -->
+  <section class="sec">
+    <div class="sec-h"><span class="n">四</span><h2>统一打法：一条破局主线</h2>
+      <span class="hint">一句话：先修漏水的桶，再加水泵</span></div>
+    <div class="sec-b">
+      <p class="lead" style="font-size:16.5px;line-height:1.9"><b>天一是一台「高效但一次性」的增长机器</b>——它用行业标杆 5.4 倍的 GPM、6 倍的点击率、43.12% 的进房率，把每一次流量都榨到了极致；但它把这些流量<b>只榨一次</b>，98.5% 是新客，1.8% 会回来，私域只占 1.45%。<strong>它的天花板不是转化能力，是「没有第二次见面的理由」。</strong></p>
+
+      <div class="cols" style="margin-top:20px">
+        <div>
+          <h4 style="font-size:14.5px;margin:0 0 8px;color:var(--green)">已经做对的（别动）</h4>
+          <ul style="margin:0;padding-left:19px;font-size:13.6px;line-height:1.85;color:var(--ink2)">
+            <li>直播间转化链路：进房率 43.12%、点击成交 27.62%、GPM 5,960 元，全面超标杆</li>
+            <li>退款率整体优于行业（29.69% vs 39%），基础款（内裤/拉拉裤）退款仅 14.02–14.86%</li>
+            <li>短视频占比 10.34%，是标杆的 2.15 倍，且退款率全场景最低</li>
+            <li>费比仅 13.28%，远低于 20% 健康线，投放没有失控</li>
+            <li>货盘集中度健康（Top3 41.4% &lt; 55%），有 197 个在卖商品</li>
+            <li>新客复购率 7.3% 高于行业 5.5%——留存质量的底子在</li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="font-size:14.5px;margin:0 0 8px;color:var(--red)">必须修的（30 天内）</h4>
+          <ul style="margin:0;padding-left:19px;font-size:13.6px;line-height:1.85;color:var(--ink2)">
+            <li>199 元效果承诺款退款 33–49%，5 款吃掉 70% 退款</li>
+            <li>月复购 1.8%（标杆 22.2%），老客只占成交人数 1.7%</li>
+            <li>私域 GPM 最高但只占 1.45%，26,095 人没被运营</li>
+            <li>货架 1.32%，16 家店合计不如一场直播</li>
+            <li>149 场长尾直播（占场次一半）只贡献 3.68% GMV，稀释人力</li>
+            <li>达播退款率 33.10% 且逐月恶化，无准入分层</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="note" style="margin-top:22px"><b>如果只能做一件事：</b>做「①商品力 — 把 70–100 元档改成复购入口」+「199 元款退款治理」。<b>前者决定天花板，后者决定地板。</b>退款治理是唯一「不依赖任何新增能力、30 天内就能看到钱」的动作，也是唯一能同时改善一环得分（退款率）和二环得分（实收 GSV）的动作——<b>按当前规模，退款率每降 1pp 约等于多 41.8 万净收入。</b>而 70–100 元档是全店唯一「量、质、利」三项都健康的档位，把它做成复购入口，等于给天一装上第二台发动机。</div>
+    </div>
+  </section>
+
+  <!-- ================= 四力行动一览表 ================= -->
+  <section class="sec">
+    <div class="sec-h"><span class="n">表</span><h2>四力行动一览表</h2>
+      <span class="hint">左列是上文诊断出的问题，右列是对应的解决方式；虚线框内为我无法判断、需你补充的部分</span></div>
+    <div class="sec-b">
+      <p class="tabnote">读法：<b>每一行 = 上文的一个具体问题 + 一个对应解法</b>，行号与前文四力章节的「诊断归因」逐条对应，可回查。
+        <b>优先级 P0</b> = 立即启动、不依赖新增能力；<b>P1</b> = 60 天内；<b>待补充</b> = 我没有足够信息判断具体做法，留白由客户填写。</p>
+
+      <div class="tw">
+        <table>
+          <thead><tr>
+            <th class="c" style="width:86px">四力</th>
+            <th style="width:36%">上文诊断出的问题（数据依据）</th>
+            <th>对应的解决方式</th>
+            <th class="c" style="width:64px">优先级</th>
+            <th style="width:78px">时间</th>
+          </tr></thead>
+          <tbody>
+
+            <!-- ===== ① 商品力 ===== -->
+            <tr>
+              <td class="tname c" rowspan="7">①<br>商品力<br><span class="tsub">货盘没有<br>复购理由</span></td>
+              <td><b>1. 价格带与退款率错配：</b>160–200 元档占 GMV <span style="color:#b0452c;font-weight:600">51.64%</span>（2,157.3 万），每 100 元只实收 61.2 元；而 70–100 元档退款仅 <span style="color:#2f5d50;font-weight:600">14.86%</span>、实收 85.1 元，却只占 24.65%</td>
+              <td>单独建「复购专区」，内裤/文胸/保暖背心按 3 件装、5 件装组货；199 元款包裹内嵌 70–100 元档复购券（面额覆盖到 70 元档）；直播间设「老客专享」链接，只挂该档位<br><span style="color:#6b6560">验证：70–100 元档 GMV 占比 24.65% → <b>32%</b></span></td>
+              <td class="c"><span class="badge b-r">P0</span></td>
+              <td>立即启动</td>
+            </tr>
+            <tr>
+              <td><b>2. 199 元「效果承诺型」是退款主力：</b>前 8 款占全店退款 <span style="color:#b0452c;font-weight:600">70.0%</span>（870.1 万 / 1,242.1 万），其中 5 款是 199 元塑形/免穿，退款率 33.05–48.88%</td>
+              <td>把「塑形·收腹·显瘦·立挺」改为可验证描述（面料克重、压力值、适用身型、尺码建议）+ 尺码助手 + 试穿视频 + 7 天无理由；把「效果不符」退货转成「尺码不合」换货，不损失 GMV<br><span style="color:#6b6560">验证：这 5 款退款率 → <b>28% 以下</b>；全店 29.69% → 26%</span></td>
+              <td class="c"><span class="badge b-r">P0</span></td>
+              <td>立即启动</td>
+            </tr>
+            <tr>
+              <td><b>3. 同集团内同价位表现差异极大：</b>同为 199 元档，善津退款 <span style="color:#2f5d50;font-weight:600">13.98%</span> vs 悦彤 <span style="color:#b0452c;font-weight:600">41.62%</span>，差 27.6pp</td>
+              <td>横向对标，把善津的低退款呈现方式整体复制到悦彤同价位商品——包括主图顺序、卖点措辞、尺码表、详情页结构<br><span style="color:#6b6560">验证：悦彤同价位退款率向善津靠拢，差距收窄到 10pp 内</span></td>
+              <td class="c"><span class="badge b-r">P0</span></td>
+              <td>立即启动</td>
+            </tr>
+            <tr>
+              <td><b>4. 商详页与外层素材卖点断层：</b>商品曝光点击率 <span style="color:#2f5d50;font-weight:600">31.78%</span>（标杆 5.3% 的 6 倍），但小店 CVR 只有 <span style="color:#b0452c;font-weight:600">2.82%</span></td>
+              <td>把引流短视频里被点击的核心卖点在商详页首屏 1:1 复现（同一句文案、同一张图、同一组参数）<br><span style="color:#6b6560">验证：小店 CVR 2.82% → <b>4.5%</b></span></td>
+              <td class="c"><span class="badge b-r">P0</span></td>
+              <td>立即启动</td>
+            </tr>
+            <tr>
+              <td><b>5. 货盘宽度是「价格档」虚撑的：</b>子品线（内裤/文胸/保暖背心）GMV 仅占 8%；197 个商品 TOP10 占 69.70%、TOP30 占 92.9%，长尾 167 个只做 7.1%，且多为同一款的 31.6 个价格档</td>
+              <td>先优化子品线商详页与尺码体系，再开全店托管 + 单链路放量，把高频复购品类做成第二条货盘<br><span style="color:#6b6560">验证：子品线 GMV 占比 8% → <b>15%</b></span></td>
+              <td class="c"><span class="badge b-y">P1</span></td>
+              <td>60 天</td>
+            </tr>
+            <tr>
+              <td><b>6. 达播退款失控且逐月恶化：</b>达播退款 <span style="color:#b0452c;font-weight:600">33.10%</span>（自播 13.87%），月度 19.3% → 18.9% → 22.6% → 23.0% → 28.4% 单调爬升，无任何准入分层</td>
+              <td>退款率 &gt;20% 的达人设准入门槛、超线降档或停投；达播考核从「GMV 规模」改为「GMV × 净留存」<br><span style="color:#6b6560">验证：达播退款 33.10% → <b>25% 以内</b></span></td>
+              <td class="c"><span class="badge b-r">P0</span></td>
+              <td>30 天</td>
+            </tr>
+            <tr>
+              <td><b>7. 规格设计推高退款：</b>多件装/组合装的退款率显著高于单品均值，用「多件更便宜」硬冲件单价的代价</td>
+              <td>改分件发货或调整组合方式，不靠组合装硬拉件单价
+                <div class="ask"><b>待客户补充：</b>① 能否改分件发货（需供应链/仓储确认）；② 当前哪些 SKU 属多件装、各自退款率多少（商品表未按规格拆分）</div>
+              </td>
+              <td class="c"><span class="badge b-y">P1</span></td>
+              <td>待确认</td>
+            </tr>
+
+            <!-- ===== ② 品牌力 ===== -->
+            <tr>
+              <td class="tname c" rowspan="5">②<br>品牌力<br><span class="tsub">拉来没有<br>第二次</span></td>
+              <td><b>1. 留存是全表最差项：</b>月复购 <span style="color:#b0452c;font-weight:600">1.8%</span>（标杆 22.2%）、老客 GMV 同比 <span style="color:#b0452c;font-weight:600">−73.7%</span>（唯一 0 分项）、11 月新老比 59:1（167,984 : 2,844）</td>
+              <td>建「首单后 7 / 30 / 90 天」三次触达：7 天推同款加购换色、30 天推尺码复购券、90 天推新季上新<br><span style="color:#6b6560">验证：月复购 1.8% → <b>3.5%</b>；老客 GMV 占比 1.5% → 4%；每提升 1pp ≈ 33 万/月</span></td>
+              <td class="c"><span class="badge b-r">P0</span></td>
+              <td>立即启动</td>
+            </tr>
+            <tr>
+              <td><b>2. 效率最高的池子最小：</b>私域 GPM <span style="color:#2f5d50;font-weight:600">11,267 元</span>全店最高（公域自然 1,899 元的 5.9 倍），但 GMV 只占 1.45%、进房仅 26,095 人（0.71%）</td>
+              <td>16 家店成交用户统一沉淀到一个企微/社群池，按「买过 199 元塑形款」与「买过 70–100 元内裤」分两层运营；只推「新品内测 + 尺码答疑」，不推硬广（私域靠信任，推硬广会做废）<br><span style="color:#6b6560">验证：私域进房 0.71% → <b>2%</b>；私域 GMV 1.45% → 2.5%</span></td>
+              <td class="c"><span class="badge b-r">P0</span></td>
+              <td>立即启动</td>
+            </tr>
+            <tr>
+              <td><b>3. 品牌资产数据三项全空：</b>会员消费占比（健康线 ≥15%）、关注/粉丝团规模、复购券核销率均未采集</td>
+              <td>先补齐这三项，再定品牌力的预算规模与投入方向
+                <div class="ask"><b>待客户补充：</b>三项均需从平台会员后台导出，客户侧操作；若从未建会员体系，请直接说明「无」，我会按从零搭建重写本节</div>
+              </td>
+              <td class="c"><span class="badge b-r">P0</span></td>
+              <td>2 周</td>
+            </tr>
+            <tr>
+              <td><b>4. 品牌没有带来免费流量：</b>广告渗透 <span style="color:#b0452c;font-weight:600">65.3%</span>、自然流 GMV 仅 12.85%（标杆 17%）——三分之二新客靠付费买来</td>
+              <td>靠内容（短视频供给）与私域把分母做大，把渗透压到 55%；不砍预算，单砍必掉 GMV<br><span style="color:#6b6560">验证：广告渗透 65.3% → <b>55%</b>；自然流 12.85% → 17%</span></td>
+              <td class="c"><span class="badge b-y">P1</span></td>
+              <td>60 天</td>
+            </tr>
+            <tr>
+              <td><b>5. 两个品牌差 16.7pp，原因未知：</b>南极人（授权，退款 35.94%）vs 草本初色（自有，19.23%）；两品牌复购率、会员占比、退货原因全部缺失</td>
+              <td>先查清差异来源，再决定品牌投入往哪边倾斜
+                <div class="ask"><b>待客户补充：</b>① 两品牌各自的复购率、会员占比、退货原因分类；② 是否共用工厂与版型（若共用，16.7pp 的差异就只能来自话术与人群）</div>
+              </td>
+              <td class="c"><span class="badge b-r">P0</span></td>
+              <td>2 周</td>
+            </tr>
+
+            <!-- ===== ③ 内容力 ===== -->
+            <tr>
+              <td class="tname c" rowspan="6">③<br>内容力<br><span class="tsub">局部极强<br>不可复制</span></td>
+              <td><b>1. 能力锁在一个账号里：</b>南极人轻奢保暖一个账号做 1,545.6 万（<span style="color:#a1741f;font-weight:600">75.74%</span>，GPM 8,482 元），其余 5 个账号合计 24.26%——主播或流量一波动，3/4 GMV 直接失速</td>
+              <td>明确各账号差异化定位（草本初色甄选内裤做「内裤专精」、南极人肌底衣做「保暖打底」），避免六个账号同质化内卷<br><span style="color:#6b6560">验证：单一账号占比 75.74% → <b>65% 以内</b></span>
+                <div class="ask"><b>待客户补充：</b>只有一个账号跑出来的真实原因——主播能力差异 / 流量资源倾斜 / 账号权重，三者解法完全不同</div>
+              </td>
+              <td class="c"><span class="badge b-y">P1</span></td>
+              <td>60 天</td>
+            </tr>
+            <tr>
+              <td><b>2. 用「熬时长」代替「提效率」：</b>南极人保暖衣 112 场、场均 19.8h，只做 308.6 万、GPM <span style="color:#b0452c;font-weight:600">2,396 元</span>（轻奢的 28%）；而 8–16h 档 GPM <span style="color:#2f5d50;font-weight:600">8,046 元</span> &gt; ≥16h 档 5,110 元</td>
+              <td>场次 112 → 50 以内，砍掉的时段转给轻奢保暖加播；单场从「熬 20 小时」改「8–16 小时高效场」；释放的主播/场控人力投入复购专区与私域承接<br><span style="color:#6b6560">验证：整体 GPM 5,960 → <b>7,000+</b>；场次 299 → 230 且 GMV 不降</span></td>
+              <td class="c"><span class="badge b-r">P0</span></td>
+              <td>立即启动</td>
+            </tr>
+            <tr>
+              <td><b>3. 一半场次几乎不产出：</b>后 50% 场次（149 场）合计仅 75 万、占 <span style="color:#b0452c;font-weight:600">3.68%</span>，其中 15 场零成交</td>
+              <td>停掉零成交场次与明显长尾场次，产能集中到高效时段
+                <div class="ask"><b>待客户补充：</b>这批场次的人力成本与战略意图（是否为养号、测品、清库存）——若承担养号功能则不能纯按 GMV 砍，请注明保留多少场</div>
+              </td>
+              <td class="c"><span class="badge b-r">P0</span></td>
+              <td>立即启动</td>
+            </tr>
+            <tr>
+              <td><b>4. 没跑出「大场」：</b>单场 GMV 的 TOP10 集中度仅 <span style="color:#a1741f;font-weight:600">23.1%</span>（行业头部普遍 30%+），头部方法论未被提炼</td>
+              <td>把轻奢保暖 TOP3 场次的话术框架拆成脚本模板，批量翻拍到其他账号；用短视频（退款率全场景最低）承接二次分发<br><span style="color:#6b6560">验证：TOP10 集中度 23.1% → <b>28%+</b></span></td>
+              <td class="c"><span class="badge b-y">P1</span></td>
+              <td>60 天</td>
+            </tr>
+            <tr>
+              <td><b>5. 效率最高的触点供给最少：</b>短视频 GMV 432.8 万占 <span style="color:#2f5d50;font-weight:600">10.34%</span>（标杆 4.8%）且退款率全场景最低，但无系统生产、无 KOC 体系</td>
+              <td>建「周更 N 条」的供给节奏，内容围绕材质/克重/穿着场景，不做效果承诺
+                <div class="ask"><b>待客户补充：</b>周更条数需按现有剪辑产能与主播工时确定，我无法替你定这个数字</div>
+                <span style="color:#6b6560">验证：短视频 GMV 占比 10.34% → <b>15%</b></span>
+              </td>
+              <td class="c"><span class="badge b-y">P1</span></td>
+              <td>60 天</td>
+            </tr>
+            <tr>
+              <td><b>6. 话术过度承诺：</b>「显瘦·收腹·立挺」是 199 元款 33–49% 退款的直接来源之一，与商品力第 2 条同源</td>
+              <td>改为「不勒腰·活动方便·洗后不变形」等可验证描述——这一条与商品力第 2 条是同一个动作的两端，须同时改，只改商详不改话术无效<br><span style="color:#6b6560">验证：与商品力第 2 条共用同一组指标</span></td>
+              <td class="c"><span class="badge b-r">P0</span></td>
+              <td>立即启动</td>
+            </tr>
+
+            <!-- ===== ④ 投放力 ===== -->
+            <tr>
+              <td class="tname c" rowspan="5">④<br>投放力<br><span class="tsub">放大器<br>承接为命</span></td>
+              <td><b>1. 采买强、承接弱：</b>小店 CVR <span style="color:#b0452c;font-weight:600">2.82%</span>（行业中位 4–9%），但 CTR 优于 78% 同行——漏斗断在落地页，不在流量</td>
+              <td>小店落地页重组：外层素材与商详页卖点一致（与商品力第 4 条为同一动作）。CVR 修复后同消耗下 GMV 可 +60%<br><span style="color:#6b6560">验证：CVR 2.82% → <b>7%</b></span>
+                <div class="ask"><b>待客户补充：</b>漏斗断点具体在「曝光→点击→加购→支付」哪一步，需分步转化数据；没有它只能整页重做，无法精准下刀</div>
+              </td>
+              <td class="c"><span class="badge b-r">P0</span></td>
+              <td>立即启动</td>
+            </tr>
+            <tr>
+              <td><b>2. 投放已在替自然流干活：</b>付费渗透 <span style="color:#b0452c;font-weight:600">60.10%</span>（健康 25–45%）</td>
+              <td>靠自然流（12.85% → 17%）与私域（1.45% → 2.5%）把分母做大；三条必须同时做，单独砍预算只会掉 GMV<br><span style="color:#6b6560">验证：付费渗透 60.10% → <b>50%</b></span></td>
+              <td class="c"><span class="badge b-y">P1</span></td>
+              <td>60 天</td>
+            </tr>
+            <tr>
+              <td><b>3. 唯一低于标杆的效率指标：</b>自播 ROI <span style="color:#b0452c;font-weight:600">2.499</span>（健康线 ≥3.0）；同期全店口径 7.53，是被直播间外成交低估后的真实效率</td>
+              <td>高退款款不投、低价健康款加投——把 160–200 元档的部分预算挪到 70–100 元档（每百元实收 85.1 元 vs 61.2 元）<br><span style="color:#6b6560">验证：自播 ROI 2.499 → <b>3.0</b></span></td>
+              <td class="c"><span class="badge b-y">P1</span></td>
+              <td>60 天</td>
+            </tr>
+            <tr>
+              <td><b>4. 素材侧四项全空，无法判断该砍还是该加：</b>起量率、Top10 素材集中度、周产素材条数、广告 CTR 均未采集（健康线 ≥6% / ≥28% / ≥20 条）</td>
+              <td>先补齐这四项，这是投放所有优化的前提；也是 19 项未采集指标里最影响判断的一组
+                <div class="ask"><b>待客户补充：</b>若使用的投放后台不提供这四项，请告知实际能看到哪些素材维度，我按可得数据重设判断口径</div>
+              </td>
+              <td class="c"><span class="badge b-r">P0</span></td>
+              <td>2 周</td>
+            </tr>
+            <tr>
+              <td><b>5. 预算结构「直播独大」：</b>自播占 82.86%，直播链路已到效率高位（GPM 5,960 元是高基数），继续加投边际收益递减</td>
+              <td>增量预算优先给小店链路与短视频，不再堆自播；存量预算不动，只调增量部分</td>
+              <td class="c"><span class="badge b-y">P1</span></td>
+              <td>60 天</td>
+            </tr>
+
+            <!-- ===== 数据缺口 ===== -->
+            <tr>
+              <td class="tname c">数据<br>缺口</td>
+              <td><b>共 19 项指标未采集，导致四力多处结论只能给方向、不能给量化目标：</b>素材起量率、Top10 素材集中度、周产素材条数、广告 CTR、会员消费占比、新品 GMV 占比、商详页转化率、尺码覆盖度等</td>
+              <td>按四力分四批补，优先补影响判断的 8 项（素材 4 项 + 会员 3 项 + 商详页转化率）；补齐后本报告可升级为 v3，把「待补充」逐条落成具体动作与量化目标——<b>先能看见，才能优化</b></td>
+              <td class="c"><span class="badge b-b">支撑</span></td>
+              <td>2 周起</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note" style="margin-top:18px"><b>一处边界条件（不是问题，是约束）：</b>全域费比 13.28% 距 20% 健康线有近一倍空间，大促期可容忍上浮至 16%。<b>但这笔空间不能单独释放</b>——如果复购与退款治理没有同步推进，加投只是加速漏水。所以费比在这里不作为一条动作，而是所有投放动作的前置条件。</div>
+    </div>
+  </section>
+
+  <!-- ================= data note ================= -->
+  <div class="fn">
+    <h3>数据说明与口径</h3>
+    <ol>
+      <li><b>数据来源：</b>客户提供的 4 份文件——<code>一环-经营底盘.xlsx</code>、<code>二环-经营触点.xlsx</code>、<code>三环-商流放大.xlsx</code>（三份数据结构完全一致，系同一份导出的三次保存，已核对 17 张工作表数值逐格相同，故按一份数据处理；三环分工改由数据链路组织，非文件划分，特此说明以免误认为漏数据）、<code>新老客洞察.docx</code>（含 6 张平台截图，已逐张读出数值）。</li>
+      <li><b>统计期：</b>2026-07-01 至 2026-12-12（165 天）；<b>对比期：</b>2026-01-17 至 2026-06-30（165 天，与平台默认同长度口径一致）。</li>
+      <li><b>「标杆」定义：</b>文档内所有「标杆」均为平台 BI 报表自带的「二级行业标杆」字段，非我方测算，也非竞品实测。</li>
+      <li><b>商品聚合：</b>商品排行原始 6,217 行为 SKU×价格档明细，同一 <code>product_id</code> 有平均 31.6 个价格档。本文按 <code>product_id</code> 合并后得 197 个商品；合并后 GMV 合计 41,774,616 元，与整体成交 41,833,188 元差 58,572 元（0.14%），差额来自无 <code>product_id</code> 的记录，可忽略。</li>
+      <li><b>自播/达播口径：</b>商品表「自播成交金额」合计 2,625.2 万，低于直播表自播 2,628.9 万（差 3.7 万 / 0.14%），系归因口径差异，不影响结论。注意：两者都指「直播内自播成交」，不等于全店自营渠道成交（3,514.0 万）。</li>
+      <li><b>直播间聚合：</b>299 场直播明细已按「所属视频号」聚合，与「2.2 自播账号」表完全对齐，可回溯。</li>
+      <li><b>三环得分：</b>严格套用《02_三环四力诊断工具》的评分函数（单指标 0–100，环内影响权重加权）。采集 30 项 / 49 项，未采集项不参与计分，故得分为「已采集部分的加权均分」，非全量分。三环权重 40% / 35% / 25%。薄弱点优先级 =（100 − 得分）× 影响权重 ÷ 20。</li>
+      <li><b>「新客占比 98.5% 却得 100 分」：</b>工具公式对「越高越好」类指标给满分。该项在本文中标注为「结构失衡」而非「健康」，并用老客绝对值说明理由。这是工具的已知局限。</li>
+      <li><b>退款率与毛利估算：</b>683 万毛利损失按内衣行业常见毛利率 55% 估算，非客户实际财务数据，仅用于说明量级。</li>
+      <li><b>本文未包含：</b>竞品实测对标、未来 GMV 预测。四力的归因与解法为本文基于数据推断，其中需客户确认的部分已在行动一览表中以虚线框标注；客户补齐后升级 v3。</li>
+    </ol>
+  </div>
+
+  <div style="text-align:center;margin-top:34px;font-size:12px;color:var(--ink4);line-height:1.9">
+    三环四力 · 客户诊断 No.02 · 天一（南极人 × 草本初色店群）· v2 版<br>
+    诊断期 2026-07-01 ～ 2026-12-12 · 本报告所有数字可回溯至客户原始文件<br>
+    结构参照《叮叮懒人菜 · 三环四力经营诊断》v4 骨架
+  </div>
+
+</div>
+</body>
+</html>
